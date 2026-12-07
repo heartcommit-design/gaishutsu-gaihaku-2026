@@ -287,6 +287,16 @@ video{width:100%;border-radius:8px;background:#000}
 .notice .msg{flex:1;min-width:200px}
 #banner.urgent{animation:flash2 .5s steps(2) infinite}
 @keyframes flash2{0%,100%{background:#ff1a1a}50%{background:#4a0000}}
+.rc2{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);gap:8px 12px;align-items:center;margin:6px 0 10px}
+.rc2 .rl{font-weight:700;color:var(--ink);white-space:nowrap}
+.rc2 .rcseg .btn{white-space:nowrap;padding:8px 14px}
+.rc2 .rcseg [data-rcv=ok].on{background:var(--okbg);color:var(--oktx);border-color:var(--okline)}
+.rc2 .rcseg [data-rcv=ng].on{background:var(--bad);color:#fff;border-color:var(--bad)}
+.rcx{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}.rcx input{flex:1 1 160px;min-width:0}
+.rcpick{white-space:nowrap}.rcpick.on{background:var(--badbg);color:var(--badtx);border-color:var(--bad);font-weight:800}
+@media (max-width:600px){.rc2{grid-template-columns:minmax(0,1fr)}.rc2 .rl{margin-top:6px}}
+.tagret{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;margin:8px 0}.tagret .consent{margin:0}
+.lostchk{color:var(--badtx)}
 .rc{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);gap:8px 10px;align-items:center;margin:6px 0 10px}
 .rc .rl{font-weight:700;color:var(--ink)}
 .rc label{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:16px;margin:0}
@@ -488,6 +498,8 @@ html[data-theme="dark"]{--nv:#e3eaf6;--nvtx:#0f1b30;--acc:#62cfd6;--surf:rgba(20
 .tres .plan{align-self:center;white-space:nowrap;font-size:15px;font-weight:800;letter-spacing:.04em;padding:5px 14px;border-radius:999px;background:var(--planbg);color:var(--plantx);border:1px solid var(--infoline)}
 .tbtns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tbtns.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tbtns.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tb:disabled{opacity:.4;cursor:default}
 .tbtns+.tbtns{margin-top:8px}
 #dueQuick .tbtns+.tbtns{margin-top:8px}
 .tb{font:inherit;font-size:16px;font-weight:600;min-height:48px;padding:4px 6px;border-radius:12px;border:1px solid var(--hair2);background:var(--field);color:var(--ink);cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:6px;box-shadow:var(--hl)}
@@ -565,6 +577,14 @@ html:has(dialog[open]) #toast[popover]{bottom:auto;top:calc(env(safe-area-inset-
 .prow .acts .btn{padding:10px 14px}
 .prow .acts [data-pact=go]{font-size:18px;font-weight:800;padding:10px 18px;min-width:132px}
 .prow .acts [data-pact=toggle]{min-width:86px}
+.prow .acts [data-pact=snap]{white-space:nowrap}.prow .acts .lt-s{display:none}
+.prow .acts .btn{white-space:nowrap}
+@media (max-width:1100px){.prow .acts .lt-l{display:none}.prow .acts .lt-s{display:inline}.prow .acts [data-pact=snap]{padding:10px 10px}.prow .acts [data-pact=go]{min-width:0;padding:10px 12px;font-size:17px}.prow .acts [data-pact=toggle]{min-width:0;padding:10px 10px}
+  .prow>.crow{grid-template-columns:72px minmax(150px,1fr) 196px 158px auto;gap:10px}.prow .count{font-size:17px}.prow .tagbadge.sm{font-size:15px}}
+.phst{display:inline-block;font-size:13px;font-weight:700;padding:1px 8px;border-radius:8px;background:var(--mutedbg);color:var(--mutedtx);white-space:nowrap}
+.phst.on{background:var(--okbg);color:var(--oktx)}
+.goq{font-size:18px;font-weight:800;margin:0 0 4px}
+#goPhotoPrev .thumb{width:150px;height:190px;object-fit:cover;border-radius:12px}#goPhotoPrev .nophoto{width:150px;height:190px}
 .prow .acts [data-pact=toggle][aria-expanded=true]{background:var(--selbg);border-color:var(--pritx);font-weight:700}
 .prow .prbody{padding:2px 14px 14px;border-top:1px solid var(--line2);margin:0 0 0 0}
 .prow .prbody .body{margin-top:12px}
@@ -675,6 +695,50 @@ html{scroll-padding-top:var(--stickt,0px);scroll-padding-bottom:var(--stickb,0px
  .card{break-inside:avoid;animation:none!important;box-shadow:none!important}
  section{display:none!important}#sec-active{display:block!important}
 }
+
+/* ---------- 0.2.0 いつもの外出 ---------- */
+.it-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}.it-head h2{margin:0}.it-head .hint{margin:0}.it-head .sp{flex:1}
+.it-sum{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.it-sum span{padding:4px 12px;border-radius:14px;font-size:15px;font-weight:700;background:var(--mutedbg);color:var(--mutedtx);white-space:nowrap}
+.it-sum .o{background:var(--warnbg);color:var(--warntx)}.it-sum .g{background:var(--okbg);color:var(--oktx)}.it-sum .r{background:var(--badbg);color:var(--badtx)}
+.it-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){.it-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.it-t{min-width:0;overflow:hidden;display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px 12px;align-items:center;padding:12px;border-radius:18px;
+ background:var(--glass2);border:1px solid var(--edge);border-left:8px solid var(--pri);box-shadow:var(--hl),var(--shadow);min-height:132px}
+.it-t.out{border-left-color:var(--warn);background:var(--warnbg)}
+.it-t.over{border:2px solid var(--bad);border-left-width:10px;background:var(--badbg)}
+.it-ph img{display:block;width:64px;height:74px;object-fit:cover;border-radius:8px;background:var(--mutedbg);cursor:zoom-in}
+.it-noph{width:64px;height:74px;border-radius:8px;border:2px dashed var(--warn);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;font-weight:700;color:var(--warntx);background:var(--warnbg);line-height:1.25}
+.it-noph.big{width:150px;height:172px;font-size:18px}
+.it-hd{min-width:0}
+.it-nm{font-size:21px;font-weight:800;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it-meta{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.5}
+.it-tag{display:inline-block;padding:1px 8px;border-radius:8px;background:var(--tagbg);color:var(--tagtx);font-size:13px;font-weight:700;margin-right:4px;white-space:nowrap}
+.it-tag.none{background:var(--mutedbg);color:var(--mutedtx)}
+.it-st{grid-column:1/-1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;font-weight:700;white-space:nowrap}
+.it-st>span{min-width:0;overflow:hidden;text-overflow:ellipsis}.it-st small{font-weight:600;color:var(--sub);margin-left:2px}
+.it-b{flex:0 0 auto;font-size:18px;font-weight:800;min-height:44px;padding:6px 16px}
+.it-sub{color:var(--sub)}.it-okt{color:var(--oktx)}.it-warnt{color:var(--warntx)}.it-outt{color:var(--warntx)}.it-badt{color:var(--badtx)}
+.it-dsub{color:var(--sub);font-size:15px;margin:-4px 0 6px}
+.it-drow{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:start;margin:8px 0}
+.it-dph img{display:block;width:150px;height:172px;object-fit:cover;border-radius:12px;background:var(--mutedbg)}
+.it-q{font-size:18px;font-weight:800;margin-bottom:8px}
+.it-cam{display:inline-flex;align-items:center;color:var(--ink);margin:0 0 6px}
+.it-kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:16px;margin:4px 0}.it-kv b{white-space:nowrap}
+.it-lbl{font-size:15px;font-weight:800;margin:10px 0 4px}
+.it-due .btn,.it-lend .btn{white-space:nowrap}.it-lend .btn{min-width:72px}
+.it-lend.invalid{outline:2px solid var(--bad);outline-offset:3px;border-radius:12px}
+.it-pick{margin-top:8px;max-height:52vh;overflow:auto}
+.it-pnew{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 10px}
+.it-prow{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line2)}.it-prow .sp{flex:1}.it-prow b{white-space:nowrap}
+@media (max-width:1100px) and (min-width:700px){nav button{font-size:15px;padding:0 9px}nav .cnt{margin-left:3px;min-width:22px;padding:0 5px}}
+.it-m2{display:flex;align-items:center;gap:8px;overflow:visible}.it-m2>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.it-edit{flex:0 0 auto;font:inherit;font-size:12px;font-weight:700;padding:1px 10px;min-height:26px;border-radius:9px;border:1px solid var(--fline);background:var(--btn);color:var(--sub);cursor:pointer;margin-left:auto}
+.it-tagbig{display:inline-block;font-size:20px;font-weight:800;padding:2px 12px;border-radius:10px;background:var(--tagbg);color:var(--tagtx);letter-spacing:.04em;white-space:nowrap}
+.it-tagbig.none{background:var(--mutedbg);color:var(--mutedtx);border:1px dashed var(--fline)}
+.it-kv>span{align-self:center}
+.own-b{display:inline-block;padding:3px 12px;border-radius:12px;background:var(--psel);color:var(--pseltx);font-weight:800;font-size:14px;white-space:nowrap}
+#dlgActions .btn{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -716,6 +780,7 @@ html{scroll-padding-top:var(--stickt,0px);scroll-padding-bottom:var(--stickb,0px
   <button data-tab="active" class="active">外出・外泊中<span class="cnt" id="cntActive">0</span><span class="cnt bad" id="cntAlert" hidden>0</span></button>
   <button data-tab="plan">予定<span class="cnt" id="cntPlan">0</span></button>
   <button data-tab="new">＋ 新規登録</button>
+  <button data-tab="itsumo">いつもの外出<span class="cnt" id="cntItsumo">0</span></button>
   <button data-tab="calendar">カレンダー</button>
   <button data-tab="history">日別一覧</button>
   <button data-tab="stats">集計</button>
@@ -782,6 +847,7 @@ html{scroll-padding-top:var(--stickt,0px);scroll-padding-bottom:var(--stickb,0px
           <div class="tres" id="dueRes"></div>
           <div id="dueQuick">
             <div class="tbtns" data-kind="外出"><button type="button" class="tb" data-h="1">+1時間</button><button type="button" class="tb" data-h="2">+2時間</button><button type="button" class="tb" data-h="3">+3時間</button><button type="button" class="tb" data-h="4">+4時間</button><button type="button" class="tb" data-h="6">+6時間</button><button type="button" class="tb" data-h="8">+8時間</button><button type="button" class="tb" data-h="10">+10時間</button></div>
+            <div class="tbtns c2" data-kind="外出" id="dueFix"><button type="button" class="tb" data-fx="am">11:30<small>午前の帰院時刻</small></button><button type="button" class="tb" data-fx="pm">16:00<small>午後の帰院時刻</small></button></div>
             <div class="tbtns c3" data-kind="外泊" hidden><button type="button" class="tb" data-d="1">明日</button><button type="button" class="tb" data-d="2">明後日</button><button type="button" class="tb" data-d="3">3日後</button></div>
             <div class="tbtns" data-kind="外泊" id="dueTimes" hidden></div>
           </div>
@@ -844,6 +910,7 @@ html{scroll-padding-top:var(--stickt,0px);scroll-padding-bottom:var(--stickb,0px
         <label>確認した看護師<span class="req">必須</span><input name="departNurse" list="nurseList" required></label>
         <div id="noteCell"><button type="button" class="btn" id="noteAdd">＋ 備考を書く（任意）</button><label id="noteLab">備考<input name="note"></label></div>
       </div>
+      <label class="consent" id="itsumoRegLab" style="margin:10px 0 0"><input type="checkbox" name="itsumoReg">この人を「いつもの外出」にも入れる<span class="hint" style="margin-left:6px">（次から名前のボタンで出発できます）</span></label>
     </fieldset>
     <div class="errbox" id="formErr" role="alert" hidden></div>
     <div class="quick" style="margin-top:0;gap:10px"><button type="button" class="btn pri big" id="submitBtn">この内容で外出を登録</button><button type="button" class="btn big" id="formBack" hidden>変更せずに戻る</button></div>
@@ -851,6 +918,15 @@ html{scroll-padding-top:var(--stickt,0px);scroll-padding-bottom:var(--stickb,0px
 </section>
 
 <!-- 日別一覧 -->
+<!-- 0.2.0 いつもの外出 -->
+<section id="sec-itsumo">
+  <div class="it-head"><h2 id="itTitle">いつもの外出</h2><span class="hint" id="itHelp"></span><span class="sp"></span>
+    <button type="button" class="btn" id="itPrepBtn">📷 写真の準備</button><button type="button" class="btn" id="itMembers">人を足す・外す</button><button type="button" class="btn" id="itRuleBtn">帰院の決まり</button></div>
+  <div class="it-sum" id="itSum"></div>
+  <div class="it-grid" id="itGrid"></div>
+  <input type="file" accept="image/*" capture="environment" id="itPhotoIn" hidden>
+</section>
+
 <section id="sec-history">
   <h2 id="hTitle">日別一覧</h2>
   <div class="toolbar">
@@ -925,9 +1001,9 @@ html{scroll-padding-top:var(--stickt,0px);scroll-padding-bottom:var(--stickb,0px
   <h2>患者台帳</h2>
   <div class="toolbar"><div class="seg" id="ptSeg"><button type="button" class="btn on" data-pts="in">入院中（<span id="ptNIn">0</span>人）</button><button type="button" class="btn" data-pts="discharged">退院（<span id="ptNOut">0</span>人）</button></div>
     <input id="ptQ" placeholder="氏名・ふりがな・IDで絞り込み" style="min-width:200px"><span class="sp"></span>
-    <span class="hint" id="ptCount"></span><button type="button" class="btn pri" id="ptCsvBtn">CSVから取り込む</button><button type="button" class="btn" id="ptCsvTpl">ひな形CSV</button>
+    <span class="hint" id="ptCount"></span><button type="button" class="btn pri" id="ptNewBtn">＋ 新しい患者を登録</button><button type="button" class="btn" id="ptCsvBtn">CSVから取り込む</button><button type="button" class="btn" id="ptCsvTpl">ひな形CSV</button>
     <input type="file" id="ptCsvFile" accept=".csv,text/csv,text/plain" hidden></div>
-  <p class="hint" style="margin-top:0">外出を一度登録した患者は自動でここに入り、次回は「＋ 新規登録」で呼び出せます。院内の患者一覧（Excel）を<b>CSVで保存して取り込む</b>こともできます（氏名・ふりがな・ID・性別・年齢・家族氏名・続柄・連絡先など）。同じ患者IDの人は上書きされます。退院した患者は「退院」を押すと「退院」の一覧に移ります（外出の記録は残ります）。病棟の変更や連絡先の修正は「修正」で行います。</p>
+  <p class="hint" style="margin-top:0">外出を一度登録した患者は自動でここに入り、次回は「＋ 新規登録」で呼び出せます。「<b>＋ 新しい患者を登録</b>」で1人ずつ足すこともできます。院内の患者一覧（Excel）を<b>CSVで保存して取り込む</b>こともできます（氏名・ふりがな・ID・性別・年齢・家族氏名・続柄・連絡先など）。同じ患者IDの人は上書きされます。退院した患者は「退院」を押すと「退院」の一覧に移ります（外出の記録は残ります）。病棟の変更や連絡先の修正は「修正」で行います。</p>
   <div class="xlwrap"><table class="xl" id="ptTable"></table></div>
 </section>
 
@@ -1183,7 +1259,7 @@ const DEST_ADD_241='他院受診';
 async function addPresets241(){if(settings.destAdded241)return;const l=settings.destPresets||[];settings.destPresets=l.includes(DEST_ADD_241)?[...l]:[...l,DEST_ADD_241];settings.destAdded241=true;await saveSettings();}
 const NURSE_MAX=60;
 const tagSort=(a,b)=>a.id.localeCompare(b.id,'ja',{numeric:true});
-const TAG_ST={available:'利用可',reserved:'予約中',inuse:'貸出中',missing:'未回収',maint:'点検・電池交換'};
+const TAG_ST={available:'利用可',reserved:'予約中',inuse:'貸出中',missing:'未回収',lost:'紛失',maint:'点検・電池交換'};
 
 async function loadAll(){
   outings=await dbAll('outings');patients=await dbAll('patients');tags=(await dbAll('tags')).sort(tagSort);
@@ -1193,8 +1269,9 @@ async function loadAll(){
 // 帰院済み・削除済みの記録に写真が残っていれば必ず消す（安全策）
 async function purgePhotos(){
   const keys=await dbKeys('photos');
-  for(const k of keys){const o=outings.find(x=>x.id===k);
+  for(const k of keys){if(typeof k==='string'&&k.startsWith('prep:'))continue;const o=outings.find(x=>x.id===k);
     if(!o||o.status==='returned'){await dbDel('photos',k);if(o&&o.hasPhoto){o.hasPhoto=false;o.photoDeletedAt=Date.now();await saveOuting(o);}}}
+  await purgePrep();
 }
 async function getPhotoURL(id){if(photoURL[id])return photoURL[id];const b=await dbGet('photos',id);if(!b)return null;photoURL[id]=URL.createObjectURL(b);return photoURL[id];}
 function dropPhotoURL(id){if(photoURL[id]){URL.revokeObjectURL(photoURL[id]);delete photoURL[id];}}
@@ -1266,7 +1343,7 @@ document.addEventListener('pointerdown',ensureAudio);document.addEventListener('
 
 /* ---------- 画面切替 ---------- */
 function showTab(name){$$('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));{const ab=document.querySelector(`nav button[data-tab="${name}"]`);if(ab&&IS_PHONE)ab.scrollIntoView({block:'nearest',inline:'center'});}$$('main section').forEach(s=>s.classList.toggle('active',s.id==='sec-'+name));
-  if(name==='new')prepareNewForm();if(name==='history')renderHistory();if(name==='tags')renderTags();if(name==='patients'){ptView='in';renderPatients();}if(name==='plan')renderPlans();if(name==='calendar')renderCalendar();if(name==='stats')renderStats();if(name==='settings')renderSettings();window.scrollTo(0,0);}
+  if(name==='new')prepareNewForm();if(name==='itsumo'){itPrepMode=false;renderItsumo(true);}if(name==='history')renderHistory();if(name==='tags')renderTags();if(name==='patients'){ptView='in';renderPatients();}if(name==='plan')renderPlans();if(name==='calendar')renderCalendar();if(name==='stats')renderStats();if(name==='settings')renderSettings();window.scrollTo(0,0);}
 $$('nav button').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 /* ---------- 2.4.0 タブの帯を、スクロールしても上（ヘッダー・アラーム帯の下）に残す ---------- */
 // 上に固定する部分（.topbar）の高さを測って、タブの帯をその下に止める。スクロールで動かす時の余白（scroll-padding）にも使う
@@ -1439,10 +1516,10 @@ async function renderPlans(){
     const ready=[o.tagId?'タグ '+esc(o.tagId)+' 予約済み':'タグは出発時に選ぶ',o.hasPhoto?'服装写真あり':'服装写真なし'];
     html.push(`<article class="card prow${late?' late':''}${open?' open':''}" data-id="${o.id}">
      <div class="crow">${o.tagId?`<div class="tagbadge sm">${esc(o.tagId)}</div>`:'<div class="tagbadge sm none">タグ<br>出発時</div>'}
-      <div class="who"><div class="name">${esc(shownName(o))}</div><div class="sub">${esc([wardText(o),o.kind].filter(Boolean).join('・'))}</div></div>
+      <div class="who"><div class="name">${esc(shownName(o))}</div><div class="sub">${esc([wardText(o),o.kind].filter(Boolean).join('・'))}　${o.hasPhoto?`<span class="phst on">✓ 服装写真${o.photoAt?' '+hhmm(o.photoAt):''}</span>`:'<span class="phst">服装写真なし</span>'}</div></div>
       <div class="times"><span>出発予定 <b>${fmt(o.departAt)}</b></span><span>帰院予定 <b>${fmt(o.dueAt)}</b></span></div>
       <div class="statebox"><span class="lbl lbl-planned">${esc(stLabel(o,'planned'))}</span><div class="count" data-pcount="${o.id}">${planCountText(o,now)}</div></div>
-      <div class="acts"><button class="btn ok" data-pact="go">出発（GO）</button><button class="btn" data-pact="toggle" aria-expanded="${open}">${open?'閉じる':'詳細'}</button></div></div>
+      <div class="acts"><button class="btn" data-pact="snap" aria-label="服装写真を撮る">📷<span class="lt-l"> 写真を撮る</span><span class="lt-s"> 写真</span></button><button class="btn ok" data-pact="go">出発（GO）</button><button class="btn" data-pact="toggle" aria-expanded="${open}">${open?'閉じる':'詳細'}</button></div></div>
      ${open?`<div class="prbody"><div class="body">${urls[o.id]?`<img class="thumb" src="${urls[o.id]}" alt="服装写真" data-pact="photo">`:(mk&&o.hasPhoto?'<div class="nophoto">写真あり<br>（表示で確認）</div>':'<div class="nophoto">写真なし<br>（出発時でも可）</div>')}
      <dl class="info"><dt>出発予定</dt><dd>${fmt(o.departAt)}</dd><dt>帰院予定</dt><dd><b>${fmt(o.dueAt)}</b>（出発が前後しても変わりません）</dd><dt>区分</dt><dd>${esc(o.kind)}</dd>
      <dt>行き先</dt><dd>${esc(o.dest)||'—'}</dd><dt>同行</dt><dd>${o.alone?'単独':(mk?'同行あり':esc(o.compName)+(o.compRel?'（'+esc(o.compRel)+'）':''))}</dd>
@@ -1450,6 +1527,16 @@ async function renderPlans(){
      <div class="actions"><button class="btn" data-pact="edit">内容を確認・変更して出発</button><button class="btn" data-pact="planedit">予定を修正（出発しない）</button><button class="btn" data-pact="cancel">予定を取り消す</button>${mk?'<button class="btn" data-pact="reveal">表示（30秒）</button>':''}</div></div>`:''}</article>`);}
   $('#planList').innerHTML=html.join('')||'<div class="empty">出発前の予定はありません。</div>';
 }
+// 0.4.0：予定の人の服装写真を、出発の前に撮っておく（その外出の写真として保存。帰院で消えるのはこれまでと同じ）
+const hhmm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
+const planSnapIn=Object.assign(document.createElement('input'),{type:'file',accept:'image/*',hidden:true,id:'planSnapIn'});planSnapIn.setAttribute('capture','environment');document.body.appendChild(planSnapIn);
+let planSnapFor=null;
+$('#planList').addEventListener('click',e=>{const b=e.target.closest('[data-pact=snap]');if(!b)return;planSnapFor=b.closest('.card').dataset.id;planSnapIn.click();});
+planSnapIn.addEventListener('change',async e=>{const fl=e.target.files[0];e.target.value='';const o=outings.find(x=>x.id===planSnapFor);planSnapFor=null;if(!fl||!o||o.status!=='planned')return;
+  try{const b=await compress(fl);const had=o.hasPhoto;await dbPut('photos',b,o.id);dropPhotoURL(o.id);o.hasPhoto=true;o.photoAt=Date.now();
+    addLog(o,had?'服装写真を撮り直し（出発の前）':'服装写真を登録（出発の前）','');await saveOuting(o);planSig='';await renderPlans();
+    toast(`${o.name} さんの服装写真を撮りました（${hhmm(o.photoAt)}）。出発（GO）の画面で、今の服装と見比べます`,5000);}
+  catch(err){toast('写真を読み込めませんでした');}});
 // 毎秒：予定タブを開いている間、「出発まで」を進める。出発予定を過ぎた・日付が変わった等の時だけ作り直す
 function updatePlans(now){for(const [id,t] of planOpen)if(t<=now&&!planHold(id))planOpen.delete(id);   // 期限の過ぎた「詳細」を片付ける（印は isPlanOpen で見る）
   if(!$('#sec-plan').classList.contains('active'))return;const list=outings.filter(o=>o.status==='planned').sort((a,b)=>a.departAt-b.departAt);
@@ -1472,7 +1559,7 @@ async function releasePlan(o){
 }
 function planPatient(o){return patients.find(x=>x.id===o.patientId)||(o.pid?patients.find(x=>x.pid===o.pid):null)||null;}
 function goTagOptions(o){
-  const av=tags.filter(t=>t.status==='available'||(t.status==='reserved'&&t.outingId===o.id));
+  const pt0=planPatient(o);const av=tags.filter(t=>(t.status==='available'&&tagFree(t,pt0))||(t.status==='reserved'&&t.outingId===o.id));
   return (o.tagId?'':'<option value="__">— タグを選んでください —</option>')+av.map(t=>`<option value="${esc(t.id)}"${t.id===o.tagId?' selected':''}>${esc(t.id)}${t.findName&&t.findName!==t.id?'（'+esc(t.findName)+'）':''}${t.status==='reserved'?'（この予定で予約中）':''}</option>`).join('')+'<option value="">タグなし（持たせない）</option>';
 }
 function goConsentHtml(o,tag){
@@ -1487,14 +1574,16 @@ function dlgGo(o){
   const now=Date.now();
   if(now>=o.dueAt){toast('帰院予定の時刻をすでに過ぎています。「内容を確認・変更して出発」で帰院予定を直してください。',7000);return;}
   const diff=Math.round((now-o.departAt)/60000);
-  const nAv=tags.filter(t=>t.status==='available').length;
+  const nAv=tags.filter(t=>t.status==='available'&&tagFree(t,planPatient(o))).length;
   openDlg(`出発（GO）：${o.name}`,`
     <dl class="info"><dt>出発</dt><dd><b class="nw">今（${fmt(now)}）</b>${Math.abs(diff)>=1?` <span class="sub nw">予定より${dur(Math.abs(diff)*60000)}${diff>0?'遅い':'早い'}</span>`:''}</dd>
     <dt>帰院予定</dt><dd><b class="nw">${fmt(o.dueAt)}</b><span class="nw">（変わりません）</span></dd></dl>
-    <div class="gophoto"><div id="goPhotoPrev">${o.hasPhoto?'<div class="nophoto">写真あり<br>（予定で撮影）</div>':'<div class="nophoto">写真なし</div>'}</div>
-      <div style="flex:1;min-width:200px"><span class="hint">服装の写真（首から下）・任意</span>
-        <div class="quick"><label class="btn" style="color:var(--ink);display:inline-flex;align-items:center;margin:0">${o.hasPhoto?'撮り直す／選ぶ':'撮る／選ぶ'}<input type="file" accept="image/*" capture="environment" id="goPhotoInput" hidden></label></div>
-        <p class="hint">顔は写さないでください。写真は帰院の登録で自動的に削除されます。${o.hasPhoto?'撮り直した時だけ、予定で撮った写真と置き換えます。':''}</p></div></div>
+    <div class="gophoto"><div id="goPhotoPrev">${o.hasPhoto?(isMasked(o)?'<div class="nophoto">写真あり<br>（表示で確認）</div>':'<div class="nophoto">写真を<br>読み込み中</div>'):'<div class="nophoto">写真なし</div>'}</div>
+      <div style="flex:1;min-width:200px">
+        <div class="goq" id="goPhotoQ">${o.hasPhoto?`今の服装は、この写真（${o.photoAt?hhmm(o.photoAt)+' 撮影':'予定で撮影'}）と<span class="nw">同じですか</span>`:'服装の写真はまだありません'}</div>
+        <p class="hint" style="margin:0 0 6px">${o.hasPhoto?'違う時は「服装が違う（撮り直す）」で撮り直してください。':'今、撮っておけます（任意。首から下）。'}</p>
+        <div class="quick"><label class="btn" id="goPhotoBtn" style="color:var(--ink);display:inline-flex;align-items:center;margin:0">${o.hasPhoto?'服装が違う（撮り直す）':'📷 撮る'}<input type="file" accept="image/*" capture="environment" id="goPhotoInput" hidden></label>${o.hasPhoto&&isMasked(o)?'<button type="button" class="btn" id="goReveal">写真を表示（30秒）</button>':''}</div>
+        <p class="hint">顔は写さないでください。写真は帰院の登録で自動的に削除されます。${o.hasPhoto?'撮り直した時だけ、前の写真と置き換えます。':''}</p></div></div>
     <label style="margin-top:10px">服装<span class="hint">（任意）</span><textarea name="goClothes" placeholder="例：紺のダウン、灰色のズボン、白いスニーカー">${esc(o.clothes)}</textarea></label>
     ${clothesChips(planPatient(o),'goClothes')}
     <div class="rq" id="goTagRq" style="margin-top:12px"><label style="margin-bottom:0">渡すタグ<span class="req">必須</span><span class="rqst"></span><select name="goTag" id="goTag" class="vh">${goTagOptions(o)}</select></label>
@@ -1527,8 +1616,13 @@ function dlgGo(o){
   gbox.addEventListener('click',e=>{const b=e.target.closest('[data-gotag]');if(!b)return;if(gsel.value!==b.dataset.gotag){gsel.value=b.dataset.gotag;gsel.dispatchEvent(new Event('change',{bubbles:true}));}goRq();});
   gsel.addEventListener('change',e=>{$('#goConsent').innerHTML=goConsentHtml(o,e.target.value);goRq();});
   gnurse.addEventListener('input',goRq);gnurse.addEventListener('change',goRq);goRq();
+  // 撮ってある写真を出す（名前を隠す設定の時は「写真を表示」で30秒）
+  const showPlanPhoto=()=>getPhotoURL(o.id).then(u=>{if(u&&!goPhoto&&$('#goPhotoPrev'))$('#goPhotoPrev').innerHTML=`<img class="thumb" src="${u}" alt="服装写真">`;});
+  if(o.hasPhoto&&!isMasked(o))showPlanPhoto();
+  $('#goReveal')?.addEventListener('click',()=>{revealUntil[o.id]=Date.now()+30000;$('#goReveal').remove();showPlanPhoto();});
   $('#goPhotoInput').addEventListener('change',async e=>{const fl=e.target.files[0];e.target.value='';if(!fl)return;
-    try{goPhoto=await compress(fl);if(goURL)URL.revokeObjectURL(goURL);goURL=URL.createObjectURL(goPhoto);$('#goPhotoPrev').innerHTML=`<img class="thumb" src="${goURL}" alt="服装写真">`;}catch(err){toast('写真を読み込めませんでした');}});
+    try{goPhoto=await compress(fl);if(goURL)URL.revokeObjectURL(goURL);goURL=URL.createObjectURL(goPhoto);$('#goPhotoPrev').innerHTML=`<img class="thumb" src="${goURL}" alt="服装写真">`;
+      $('#goPhotoQ').textContent='今、撮った写真で出発します';$('#goPhotoBtn').firstChild.textContent='撮り直す';}catch(err){toast('写真を読み込めませんでした');}});
   $('#dlg').addEventListener('close',()=>{if(goURL)URL.revokeObjectURL(goURL);},{once:true});
 }
 async function goPlan(o,nurse,tag,cdate,extra){
@@ -1550,7 +1644,7 @@ async function goPlan(o,nurse,tag,cdate,extra){
   // 外出の状態（出発・タグ）を先に保存し、写真はそのあとに保存する（写真で失敗しても出発とタグは食い違わない）
   await saveOuting(o);
   let photoErr=false;
-  if(extra&&extra.photo){try{await dbPut('photos',extra.photo,o.id);dropPhotoURL(o.id);addLog(o,o.hasPhoto?'服装写真を撮り直し（出発時）':'服装写真を登録（出発時）',nurse);o.hasPhoto=true;}
+  if(extra&&extra.photo){try{await dbPut('photos',extra.photo,o.id);dropPhotoURL(o.id);addLog(o,o.hasPhoto?'服装写真を撮り直し（出発時）':'服装写真を登録（出発時）',nurse);o.hasPhoto=true;o.photoAt=Date.now();}
     catch(err){photoErr=true;addLog(o,'服装写真を保存できなかった（出発は登録済み）',nurse);}
     await saveOuting(o);}
   renderPlans();lastSig='';showTab('active');tick();
@@ -1603,15 +1697,38 @@ document.addEventListener('click',e=>{const mb=e.target.closest('[data-nmore]');
 
 async function doAck(o){o.ackAt=Date.now();addLog(o,'アラームを確認（対応開始）');await saveOuting(o);lastSig='';tick();toast(`アラーム音を止めました。${settings.realertMin}分後に未解決なら再度鳴ります。`);}
 
-const RC_ITEMS=[['belong','持ち物確認'],['state','帰院時の様子'],['med','服薬'],['mental','精神状態']];
-function rcText(o){if(!o.rc)return '';const parts=RC_ITEMS.map(([k,l])=>{const x=o.rc[k]||{};if(!x.ok&&!x.memo)return '';return l+(x.ok?'✓':'')+(x.memo?'：'+x.memo:'');}).filter(Boolean);if(o.rc.other)parts.push('特記：'+o.rc.other);return parts.join('／');}
+// 0.4.2：帰院時の確認は5項目（帰院時の様子と精神状態が重なるため）。0.4.1 までの記録は RC_ITEMS_OLD で文字にする
+const RC_ITEMS=[['belong','持ち物確認'],['mental','帰院時の精神状態'],['med','服薬'],['drink','飲酒の疑い'],['etc','その他の問題']];
+const RC_ITEMS_OLD=[['belong','持ち物確認'],['state','帰院時の様子'],['med','服薬'],['mental','精神状態']];
+// 0.4.1：帰院時の確認は項目ごとに「問題なし／問題あり」（初めは問題なし）。問題ありの時は、すぐ選べる言葉（RC_PICKS）とメモ
+const RC_PICKS={belong:['禁止物持ち込みあり'],mental:['不穏'],med:['服薬忘れあり'],drink:[],etc:[]};
+const RC_LABELS={drink:['なし','あり']};   // 項目ごとのボタンの言葉（ほかは「問題なし／問題あり」）
+const rcLab=(k,i)=>(RC_LABELS[k]||['問題なし','問題あり'])[i];
+function rcBlockHTML(){return `<div class="rc2">${RC_ITEMS.map(([k,l])=>`<span class="rl">${l}</span>
+  <div class="seg rcseg" data-rck="${k}"><button type="button" class="btn on" data-rcv="ok">${rcLab(k,0)}</button><button type="button" class="btn" data-rcv="ng">${rcLab(k,1)}</button></div>
+  <div class="rcx" data-rcx="${k}">${RC_PICKS[k].map(t=>`<button type="button" class="nchip rcpick" data-rcpick="${esc(t)}">${esc(t)}</button>`).join('')}<input name="rcm_${k}" placeholder="${RC_PICKS[k].length?'ほかにあれば（任意）':k==='etc'?'どんな問題か（任意）':'どんな様子か（任意）'}" hidden></div>
+  <input type="hidden" name="rcv_${k}" value="ok"><input type="hidden" name="rcp_${k}" value="">`).join('')}</div>`;}
+function rcWire(root){
+  const setV=(k,v)=>{root.querySelector(`[name=rcv_${k}]`).value=v;root.querySelectorAll(`[data-rck=${k}] [data-rcv]`).forEach(b=>b.classList.toggle('on',b.dataset.rcv===v));
+    const x=root.querySelector(`[data-rcx=${k}]`);x.querySelector(`[name=rcm_${k}]`).hidden=v!=='ng';x.closest('.rc2').querySelector(`[data-rck=${k}]`).classList.toggle('ng',v==='ng');
+    if(v==='ok'){x.querySelectorAll('.rcpick').forEach(c=>c.classList.remove('on'));root.querySelector(`[name=rcp_${k}]`).value='';}};
+  root.querySelectorAll('.rcseg').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('[data-rcv]');if(b)setV(sg.dataset.rck,b.dataset.rcv);}));
+  root.querySelectorAll('.rcx').forEach(x=>x.addEventListener('click',e=>{const c=e.target.closest('.rcpick');if(!c)return;const k=x.dataset.rcx;c.classList.toggle('on');
+    const on=[...x.querySelectorAll('.rcpick.on')].map(y=>y.dataset.rcpick);root.querySelector(`[name=rcp_${k}]`).value=on.join('、');if(on.length)setV(k,'ng');}));
+}
+function rcRead(f){const rc={v2:true,v3:true};for(const [k] of RC_ITEMS){const ng=val(f,'rcv_'+k)==='ng';
+  rc[k]={ok:!ng,ng,picks:ng?(val(f,'rcp_'+k)||'').split('、').filter(Boolean):[],memo:ng?val(f,'rcm_'+k):''};}return rc;}
+function rcText(o){if(!o.rc)return '';
+  if(o.rc.v2){const items=o.rc.v3?RC_ITEMS:RC_ITEMS_OLD;const ng=items.filter(([k])=>o.rc[k]&&o.rc[k].ng).map(([k,l])=>{const x=o.rc[k];const d=[...(x.picks||[]),x.memo].filter(Boolean).join('・');return l+'：'+(o.rc.v3?rcLab(k,1):'問題あり')+(d?'（'+d+'）':'');});
+    const parts=ng.length?[...ng,ng.length<items.length?'ほかは問題なし':''].filter(Boolean):['すべて問題なし'];if(o.rc.other)parts.push('特記：'+o.rc.other);return parts.join('／');}
+  const parts=RC_ITEMS_OLD.map(([k,l])=>{const x=o.rc[k]||{};if(!x.ok&&!x.memo)return '';return l+(x.ok?'✓':'')+(x.memo?'：'+x.memo:'');}).filter(Boolean);if(o.rc.other)parts.push('特記：'+o.rc.other);return parts.join('／');}
 function dlgReturn(o){
   openDlg(`帰院登録：${o.name}`,`
     <label>帰院時刻<input type="datetime-local" name="at" value="${toLocalInput(Date.now())}"></label>
     <label>確認した看護師<span class="req">必須</span><input name="nurse" list="nurseList"></label>
-    ${o.tagId?`<label class="consent"><input type="checkbox" name="tagBack" checked>タグ <b>${esc(o.tagId)}</b> を回収した</label>`:''}
-    <h3 style="font-size:17px;margin:12px 0 2px">帰院時の確認（任意）</h3>
-    <div class="rc">${RC_ITEMS.map(([k,l])=>`<span class="rl">${l}</span><label><input type="checkbox" name="rc_${k}">確認済</label><input name="rcm_${k}" placeholder="メモ（任意）">`).join('')}</div>
+    ${tagRetHTML(o)}
+    <h3 style="font-size:17px;margin:12px 0 2px">帰院時の確認<span class="hint" style="font-weight:500;margin-left:8px">初めは「問題なし」。何かあれば「問題あり」</span></h3>
+    ${rcBlockHTML()}
     <label>その他特記事項<textarea name="rc_other" placeholder="任意"></textarea></label>
     <label>メモ（遅れた理由など）<input name="memo"></label>
     ${o.hasPhoto?'<p class="warnbox">帰院登録をすると服装写真は削除されます（元に戻せません）。</p>':''}`,
@@ -1623,13 +1740,13 @@ function dlgReturn(o){
     if(!nurse)E.push(['nurse','確認した看護師を入力してください']);
     if(E.length)return fieldErrs(f,E);
     o.status='returned';o.returnedAt=at;o.returnNurse=nurse;
-    o.rc={other:val(f,'rc_other')};RC_ITEMS.forEach(([k])=>{o.rc[k]={ok:!!f.elements['rc_'+k].checked,memo:val(f,'rcm_'+k)};});
+    o.rc={...rcRead(f),other:val(f,'rc_other')};o.rcNg=RC_ITEMS.some(([k])=>o.rc[k].ng);
     addLog(o,'帰院'+(val(f,'memo')?'：'+val(f,'memo'):''),nurse);if(rcText(o))addLog(o,'帰院時確認：'+rcText(o),nurse);rememberNurse(nurse);
     if(o.hasPhoto){await dbDel('photos',o.id);dropPhotoURL(o.id);o.hasPhoto=false;o.photoDeletedAt=Date.now();addLog(o,'服装写真を削除（自動）');}
-    if(o.tagId){const t=tags.find(x=>x.id===o.tagId);const back=f.elements.tagBack?.checked;
-      if(t){t.outingId=null;t.status=back?'available':'missing';await saveTag(t);}addLog(o,back?`タグ ${o.tagId} 回収`:`タグ ${o.tagId} 未回収`,nurse);o.tagReturned=!!back;}
-    await saveOuting(o);lastSig='';tick();toast(`${o.name} さんの帰院を登録しました`+(o.photoDeletedAt?'（写真は削除済み）':''));
+    if(o.tagId)await itTagOnReturn(o,!!f.elements.tagBack?.checked,nurse,!!f.elements.tagLost?.checked);
+    await saveOuting(o);lastSig='';tick();toast(`${o.name} さんの帰院を登録しました`+(o.photoDeletedAt?'（写真は削除済み）':'')+(o.rcNg?'（帰院時の確認：問題あり）':''));
   }}]);
+  rcWire($('#dlgBody'));tagRetWire($('#dlgBody'));
 }
 
 function dlgLost(o){
@@ -1758,11 +1875,11 @@ async function dlgPhoto(o){const u=await getPhotoURL(o.id);if(!u)return;openDlg(
 const nf=$('#newForm');
 function buildTagOptions(){
   const sel=$('#tagSelect');const cur=sel.value;const pid=nf.dataset.planId;
-  const av=tags.filter(t=>t.status==='available'||(pid&&t.status==='reserved'&&t.outingId===pid));
+  const fpt=formPatient();const av=tags.filter(t=>(t.status==='available'&&tagFree(t,fpt))||(pid&&t.status==='reserved'&&t.outingId===pid));
   sel.innerHTML=`<option value="">${isPlanForm()?'タグなし（出発時に選ぶ）':'タグなし'}</option>`+av.map(t=>`<option value="${esc(t.id)}">${esc(t.id)}${t.findName&&t.findName!==t.id?'（'+esc(t.findName)+'）':''}${t.status==='reserved'?'（この予定で予約中）':''}</option>`).join('');
   if(av.some(t=>t.id===cur))sel.value=cur;
   renderTagBtns();
-  $('#tagHint').textContent=tags.length?`利用可能なタグ：${tags.filter(t=>t.status==='available').length}個（全${tags.length}個）`:'タグが未登録です。「タグ管理」で登録すると選べるようになります。';
+  $('#tagHint').textContent=tags.length?`利用可能なタグ：${tags.filter(t=>t.status==='available'&&!t.owner).length}個（全${tags.length}個`+(tags.some(t=>t.owner)?`・うち専用 ${tags.filter(t=>t.owner).length}個`:'')+'）':'タグが未登録です。「タグ管理」で登録すると選べるようになります。';
 }
 function renderPresetChips(){$$('.pchips').forEach(c=>{const l=(c.dataset.preset==='dest'?settings.destPresets:settings.relPresets)||[];c.innerHTML=l.map(t=>`<button type="button" class="nchip" data-memo="${esc(t)}" data-field="${c.dataset.field}">${esc(t)}</button>`).join('');c.hidden=!l.length;});}
 function prepareNewForm(){renderPresetChips();
@@ -1904,6 +2021,7 @@ $('#dueQuick').addEventListener('click',e=>{const b=e.target.closest('.tb');if(!
   if(b.dataset.h)tkSetDT('dueAt',round15(dep+Number(b.dataset.h)*3600000));
   else if(b.dataset.d)tkSetDT('dueAt',tkAtHM(tkAddDays(tkDayStart(dep),Number(b.dataset.d)),due?tkHmOf(due):tkHmOf(round15(dep))));
   else if(b.dataset.t)tkSetDT('dueAt',tkAtHM(due?tkDayStart(due):tkAddDays(tkDayStart(dep),1),b.dataset.t));
+  else if(b.dataset.fx){const hm=b.dataset.fx==='am'?itRule().amEnd:itRule().pmEnd;tkSetDT('dueAt',tkAtHM(tkDayStart(dep),hm));}
   updateRq();});
 function tkSetHTML(el,h){if(el._h!==h){el._h=h;el.innerHTML=h;}}   // 前に入れた文字列と比べる（毎秒の描き直しで、中の部品を作り直さない）
 function tkResHTML(t,which){if(!t)return '<span class="e">まだ選んでいません</span>';
@@ -1920,6 +2038,9 @@ function paintTime(){const f=nf.elements;const dep=fromLocalInput(f.departAt.val
   $$('#dueQuick [data-h]').forEach(b=>b.classList.toggle('on',!!(dep&&due)&&round15(dep+Number(b.dataset.h)*3600000)===due));
   $$('#dueQuick [data-d]').forEach(b=>{const day=tkAddDays(tkDayStart(dep||now),Number(b.dataset.d));const r=tkRelDay(day);tkSetHTML(b,`${r||tkMdOf(day)}<small>${tkMdOf(day)}</small>`);b.classList.toggle('on',!!due&&tkDayStart(due)===day);});
   $$('#dueQuick [data-t]').forEach(b=>b.classList.toggle('on',!!due&&tkHmOf(due)===b.dataset.t));
+  // 午前・午後の帰院時刻（出発の日のその時刻）。出発より前になる時は押せない
+  $$('#dueQuick [data-fx]').forEach(b=>{const hm=b.dataset.fx==='am'?itRule().amEnd:itRule().pmEnd;const at=tkAtHM(tkDayStart(dep||now),hm);
+    tkSetHTML(b,`${hm}<small>${b.dataset.fx==='am'?'午前':'午後'}の帰院時刻</small>`);const off=at<=(dep||now);if(b.disabled!==off)b.disabled=off;b.classList.toggle('on',!!due&&due===at);});
   tkSetHTML($('#depRes'),tkResHTML(dep,'dep'));tkSetHTML($('#dueRes'),tkResHTML(due,'due'));
   $('#depCol').classList.toggle('isplan',isPlanForm());
 }
@@ -2055,6 +2176,8 @@ async function registerOuting(){
     clothes:val(f,'clothes'),tagId,consent:!!tagId,consentDate:tagId?(cs.st==='ok'?cs.date:val(f,'consentDate')):'',departNurse:nurse,note:val(f,'note'),status:plan?'planned':'out',createdAt:now,hasPhoto:!!pendingPhoto,log:[]};
   const planSrc=nf.dataset.planId&&outings.find(x=>x.id===nf.dataset.planId);if(planSrc){o.log=[...(planSrc.log||[])];if(!plan){o.departAtPlanned=planSrc.departAt;o.planNurse=planSrc.departNurse;}}
   const pt=await upsertPatient(o,nf.dataset.patientId);o.patientId=pt.id;
+  const itReg=!!f.elements.itsumoReg?.checked&&!itOn(pt);   // 0.5.0：新規登録から「いつもの外出」に入れる
+  if(itReg){pt.itsumo={on:true,dest:o.dest||IT_DEF.dest};ptLog(pt,`いつもの外出に登録（新規登録から・行き先 ${pt.itsumo.dest}）`,nurse);await dbPut('patients',pt);itSig='';}
   if(tagId&&cs.st==='none'){pt.consentDate=o.consentDate;pt.consentLog=[...(pt.consentLog||[]),{at:Date.now(),text:`同意書取得日を ${ymd(o.consentDate)} に登録（外出登録時）`,by:nurse}];await dbPut('patients',pt);}
   if(plan&&planSrc)addLog(o,`${o.kind}の予定を修正（出発予定 ${fmt(planSrc.departAt)}→${fmt(departAt)}、帰院予定 ${fmt(dueAt)}）`+(tagId?`（タグ ${tagId} を予約）`:'（タグは出発時に選ぶ）'),nurse);
   else if(plan)addLog(o,`${o.kind}の予定を登録（出発予定 ${fmt(departAt)}）`+(tagId?`（タグ ${tagId} を予約）`:''),nurse);else addLog(o,`${o.kind}に出発`+(tagId?`（タグ ${tagId} 貸出・同意書 ${ymd(o.consentDate)} 取得）`:'（タグなし）'),nurse);
@@ -2066,7 +2189,7 @@ async function registerOuting(){
   if(tagId){const t=tags.find(x=>x.id===tagId);if(t){t.status=plan?'reserved':'inuse';t.outingId=o.id;await saveTag(t);}}
   outings.push(o);rememberNurse(nurse);
   f.reset();pendingPhoto=null;$('#compBox').hidden=true;f.elements.departAt.value='';delete nf.dataset.patientId;delete nf.dataset.planId;delete nf.dataset.planMode;$('#formBack').hidden=true;$('#pLoaded').hidden=true;$('#pSearch').value='';updateConsent();attachNurseChips(nf);
-  toast(plan?(planSrc?`${name} さんの${o.kind}予定を更新しました（「予定」タブ）`:`${name} さんの${o.kind}予定を登録しました（「予定」タブ）`):`${name} さんの${o.kind}を登録しました`);lastSig='';showTab(plan?'plan':'active');tick();
+  toast((plan?(planSrc?`${name} さんの${o.kind}予定を更新しました（「予定」タブ）`:`${name} さんの${o.kind}予定を登録しました（「予定」タブ）`):`${name} さんの${o.kind}を登録しました`)+(itReg?'。「いつもの外出」にも入れました':''),itReg?5000:undefined);lastSig='';showTab(plan?'plan':'active');tick();
 }
 
 /* ---------- 日別一覧 ---------- */
@@ -2080,7 +2203,7 @@ const COLS=[
  ['行き先',o=>o.dest],['本人携帯',o=>o.selfTel],['家族氏名',o=>o.famName],['家族続柄',o=>o.famRel],['家族携帯',o=>o.famTel],
  ['同行',o=>o.alone?'単独':o.compName],['同行者続柄',o=>o.alone?'':o.compRel],['同行者連絡先',o=>o.alone?'':o.compTel],
  ['服装',o=>o.clothes],['服装写真',o=>o.hasPhoto?'あり':(o.photoDeletedAt?'帰院時に削除':'なし')],
- ['タグ',o=>o.tagId],['タグ回収',o=>o.tagId&&o.status==='returned'?(o.tagReturned?'回収':'未回収'):''],['同意書',o=>o.tagId?(o.consentDate?ymd(o.consentDate):(o.consent?'確認済':'')):''],
+ ['タグ',o=>o.tagId],['タグ回収',o=>o.tagId&&o.status==='returned'?(o.tagLost?'紛失':o.tagKept?'本人が所持（専用）':o.tagReturned?'回収':'未回収'):''],['同意書',o=>o.tagId?(o.consentDate?ymd(o.consentDate):(o.consent?'確認済':'')):''],
  ['出発確認',o=>o.departNurse],['帰院確認',o=>o.returnNurse],['帰院時確認',rcText],['備考',o=>o.note],['最新の経過',o=>lastLog(o)]
 ];
 const WIDE=new Set(['服装','行き先','備考','最新の経過','帰院時確認']);
@@ -2127,7 +2250,7 @@ function printHistory(){
       br([o.selfTel?'本人 '+o.selfTel:'',(o.famName||o.famTel)?'家族 '+[o.famName,o.famRel?'（'+o.famRel+'）':'',o.famTel].filter(Boolean).join(' '):'']),
       o.alone?'単独':br([o.compName+(o.compRel?'（'+o.compRel+'）':''),o.compTel]),
       br([o.clothes,'写真：'+(o.hasPhoto?'あり':(o.photoDeletedAt?'帰院時に削除':'なし'))]),
-      o.tagId?br([o.tagId,o.consent?'同意済':'',o.status==='returned'?(o.tagReturned?'回収':'未回収'):'']):'なし',
+      o.tagId?br([o.tagId,o.consent?'同意済':'',o.status==='returned'?(o.tagLost?'紛失':o.tagKept?'本人が所持':o.tagReturned?'回収':'未回収'):'']):'なし',
       br([o.departNurse,o.returnNurse]),
       br([o.note,rcText(o)?'帰院時確認：'+rcText(o):'',o.status==='cancelled'?'取消理由：'+o.cancelReason:'',lastLog(o)])];
     return '<tr>'+cells.map(c=>`<td>${c}</td>`).join('')+'</tr>';}).join('')||`<tr><td colspan="${cols.length}">この日の外出・外泊はありません</td></tr>`;
@@ -2242,7 +2365,7 @@ function dlgDetail(o){
    <dt>帰院</dt><dd>${o.returnedAt?fmt(o.returnedAt)+'（'+esc(o.returnNurse)+'）':(o.status==='planned'?'出発前（予定）':'まだ帰院していません')}</dd>
    <dt>行き先</dt><dd>${esc(o.dest)||'—'}</dd><dt>同行</dt><dd>${comp}</dd><dt>本人携帯</dt><dd>${esc(o.selfTel)||'—'}</dd><dt>家族</dt><dd>${esc(fam)||'—'}</dd>
    <dt>服装</dt><dd>${esc(o.clothes)||'—'}</dd><dt>服装写真</dt><dd>${photoText(o)}</dd>
-   <dt>タグ</dt><dd>${o.tagId?esc(o.tagId)+(o.status==='returned'?(o.tagReturned?'（回収済み）':'（未回収）'):o.status==='cancelled'?'（取消で空きに戻した）':'（貸出中）')+(o.consentDate?'・同意書 '+ymd(o.consentDate):''):'なし'}</dd>${o.status==='returned'?`<dt>帰院時確認</dt><dd>${esc(rcText(o))||'—'}</dd>`:''}${o.status==='cancelled'?`<dt>取消の理由</dt><dd>${esc(o.cancelReason)}</dd>`:''}${o.note?`<dt>備考</dt><dd>${esc(o.note)}</dd>`:''}</dl>
+   <dt>タグ</dt><dd>${o.tagId?esc(o.tagId)+(o.status==='returned'?(o.tagLost?'（紛失）':o.tagKept?'（本人が所持・専用）':o.tagReturned?'（回収済み）':'（未回収）'):o.status==='cancelled'?'（取消で空きに戻した）':'（貸出中）')+(o.consentDate?'・同意書 '+ymd(o.consentDate):''):'なし'}</dd>${o.status==='returned'?`<dt>帰院時確認</dt><dd>${esc(rcText(o))||'—'}</dd>`:''}${o.status==='cancelled'?`<dt>取消の理由</dt><dd>${esc(o.cancelReason)}</dd>`:''}${o.note?`<dt>備考</dt><dd>${esc(o.note)}</dd>`:''}</dl>
    <h3 style="font-size:17px;margin:14px 0 6px">経過</h3>${logHTML(o)}`,
    o.status==='returned'?[{label:'閉じる'},{label:'記録を修正・取消',onClick:()=>{setTimeout(()=>dlgEdit(o),0);}}]:!isActive(o)?[{label:'閉じる'}]:[{label:'閉じる'},{label:'対応記録を追加',cls:'pri',onClick:()=>{setTimeout(()=>dlgLog(o),0);}}]);
 }
@@ -2293,9 +2416,9 @@ function renderPatients(){
   const cons=p=>{const c=consentState(p);return (c.st==='ok'?'<span class="lbl lbl-ok">取得 '+ymd(c.date)+'</span> <button class="btn sm" data-ptwd="'+p.id+'">撤回</button>'
     :(c.st==='withdrawn'?'<span class="lbl lbl-overdue">撤回 '+ymd(c.date)+'</span>':'<span class="lbl lbl-returned">未登録</span>')+' <button class="btn sm" data-ptcd="'+p.id+'">取得日を入れる</button>');};
   const ops=p=>dis?`<button class="btn sm" data-ptedit="${p.id}">修正</button> <button class="btn sm pri" data-ptre="${p.id}">再入院</button> <button class="btn sm" data-pthist="${p.id}">過去の記録</button>`
-    :`<button class="btn sm pri" data-ptgo="${p.id}">この患者で登録</button> <button class="btn sm" data-ptedit="${p.id}">修正</button> <button class="btn sm" data-ptdis="${p.id}">退院</button> <button class="btn sm" data-pthist="${p.id}">過去の記録</button>`;
+    :`<button class="btn sm pri" data-ptgo="${p.id}">この患者で登録</button> <button class="btn sm" data-ptit="${p.id}">いつもの外出</button> <button class="btn sm" data-ptedit="${p.id}">修正</button> <button class="btn sm" data-ptdis="${p.id}">退院</button> <button class="btn sm" data-pthist="${p.id}">過去の記録</button>`;
   $('#ptTable').innerHTML=`<thead><tr><th class="nm0">氏名（ふりがな）</th><th>操作</th><th>患者ID</th><th>性別・年齢</th><th>病棟</th>${dis?'<th>退院日</th>':''}<th>同意書</th><th>入院形態</th><th>家族</th><th>家族の連絡先</th><th>本人の携帯</th><th>前回の行き先</th><th>外出回数</th><th>最終外出</th></tr></thead><tbody>`+
-   (list.map(p=>`<tr><td class="nm0"><b>${esc(p.name)}</b>${p.kana?'<br><span class="sub">'+esc(p.kana)+'</span>':''}</td>
+   (list.map(p=>`<tr><td class="nm0"><b>${esc(p.name)}</b>${itOn(p)?` <span class="lbl lbl-ok">いつもの外出${ownedTag(p)?'・'+esc(ownedTag(p).id)+' 専用':''}</span>`:''}${p.kana?'<br><span class="sub">'+esc(p.kana)+'</span>':''}</td>
      <td>${ops(p)}</td>
      <td>${esc(p.pid)}</td><td>${esc(sexAge(p))}</td><td>${esc(wardText(p))}</td>${dis?`<td>${esc(ymd(p.dischargedAt))}</td>`:''}<td>${cons(p)}</td><td>${esc(p.adm||'')}</td>
      <td>${esc([p.famName,p.famRel?'（'+p.famRel+'）':''].filter(Boolean).join(''))}</td><td>${esc(p.famTel||'')}</td><td>${esc(p.selfTel||'')}</td><td>${esc(p.lastDest||'')}</td><td style="text-align:right">${p.count||0}</td><td>${p.lastOutAt?fmt(p.lastOutAt):''}</td></tr>`).join('')
@@ -2384,6 +2507,52 @@ const optHTML=(arr,v)=>(v&&!arr.includes(v)?[v,...arr]:arr).map(x=>`<option${x==
 const wardRadiosHTML=v=>`<div class="radios wards">${WARDS.map(w=>`<label><input type="radio" name="ward" value="${w}"${w===v?' checked':''}>${w}</label>`).join('')}</div>`;
 const STAFF_IN='<label>職員<span class="req">必須</span><input name="staff" list="nurseList"></label>';
 const PT_FIELDS=[['name','氏名'],['kana','ふりがな'],['pid','患者ID'],['sex','性別'],['age','年齢'],['ward','病棟'],['adm','入院形態'],['selfTel','本人の携帯'],['famName','家族の氏名'],['famRel','続柄'],['famTel','家族の電話']];
+// 0.5.0：台帳に新しい患者を1人ずつ登録する（台帳の「＋ 新しい患者を登録」・いつもの外出の「台帳にない人を登録して足す」から）
+function dlgPtNew(opt={}){
+  const relChips=(settings.relPresets||[]).length?`<span class="nchips mchips">${settings.relPresets.map(t=>`<button type="button" class="nchip" data-memo="${esc(t)}" data-field="famRel">${esc(t)}</button>`).join('')}</span>`:'';
+  openDlg('新しい患者を台帳に登録',`<p class="hint" style="margin-top:0">外出・外泊の登録はしません。台帳に入れるだけです（次から「＋ 新規登録」や「いつもの外出」で呼び出せます）。</p>
+    <div class="grid">
+      <label>患者氏名<span class="req">必須</span><input name="name"></label>
+      <label>ふりがな<input name="kana"></label>
+      <label>患者ID<span class="req">必須</span><input name="pid" inputmode="numeric"></label>
+      <label>性別<select name="sex">${optHTML(['','男','女','その他'],'')}</select></label>
+      <label>年齢<input name="age" inputmode="numeric"></label>
+      <label>入院形態<select name="adm">${optHTML(ADMS,'任意入院')}</select></label>
+    </div>
+    <div style="margin:2px 0 10px"><span class="hint">病棟<span class="req">必須</span></span>${wardRadiosHTML('')}</div>
+    <div class="grid">
+      <label>本人の携帯番号<input name="selfTel" inputmode="tel"></label>
+      <label>家族の氏名<input name="famName"></label>
+      <label>家族の続柄<input name="famRel">${relChips}</label>
+      <label>家族の携帯番号<input name="famTel" inputmode="tel"></label>
+      <label>同意書の取得日（タグを持たせる人）<input type="date" name="consentDate"></label>
+    </div>
+    <label class="consent" style="margin:8px 0"><input type="checkbox" name="itsumoOn"${opt.itsumo?' checked':''}><span>「いつもの外出」に入れる<br><span class="hint" style="margin:0">登録の後、行き先・専用タグを決める画面が開きます</span></span></label>
+    ${STAFF_IN}`,
+  [{label:'やめる'},{label:'台帳に登録',cls:'pri',onClick:async f=>{
+    const nv={};PT_FIELDS.forEach(([k])=>{nv[k]=val(f,k);});
+    nv.name=nv.name.replace(/　/g,' ').replace(/\s+/g,' ').trim();nv.kana=hira(nv.kana);nv.pid=half(nv.pid);nv.age=half(nv.age).replace(/[^0-9]/g,'');
+    const other=nv.pid&&patients.find(x=>x.pid===nv.pid);const staff=val(f,'staff'),cd=val(f,'consentDate');const E=[];
+    if(!nv.name)E.push(['name','患者氏名を入れてください']);
+    if(!nv.pid)E.push(['pid','患者IDを入れてください']);
+    else if(other)E.push(['pid',`患者ID ${nv.pid} は、すでに台帳にあります（${other.name}${isDis(other)?'・退院の一覧':''}）。台帳の「修正」から直してください。`]);
+    if(!nv.ward)E.push(['ward','病棟を選んでください']);
+    if(cd&&cd>toDateInput(Date.now()))E.push(['consentDate','同意書の取得日が今日より先になっています']);
+    if(!staff)E.push(['staff','職員を入力してください']);
+    if(E.length)return fieldErrs(f,E);
+    const now=Date.now();const p={id:uid(),count:0,dests:[],createdAt:now,consentDate:'',consentWithdrawn:'',consentLog:[],lastOutAt:0,lastDest:'',lastComp:{alone:true}};
+    PT_FIELDS.forEach(([k])=>{if(k!=='age'||nv.age)p[k]=nv[k];});
+    if(cd){p.consentDate=cd;p.consentLog=[{at:now,text:`同意書取得日を ${ymd(cd)} に登録`,by:staff}];}
+    ptLog(p,'台帳に新規登録',staff);
+    const it=!!f.elements.itsumoOn.checked;if(it){p.itsumo={on:true,dest:IT_DEF.dest};ptLog(p,`いつもの外出に登録（行き先 ${IT_DEF.dest}）`,staff);}
+    await dbPut('patients',p);patients.push(p);rememberNurse(staff);itSig='';
+    if($('#sec-patients').classList.contains('active'))renderPatients();if($('#sec-itsumo').classList.contains('active'))renderItsumo(true);
+    toast(`${p.name} さんを台帳に登録しました`+(it?'（いつもの外出）':''));
+    if(it)setTimeout(()=>dlgItSet(p),50);   // 行き先・専用タグを決める
+  }}]);
+}
+$('#ptNewBtn').addEventListener('click',()=>dlgPtNew());
+
 function dlgPtEdit(p){
   const relChips=(settings.relPresets||[]).length?`<span class="nchips mchips">${settings.relPresets.map(t=>`<button type="button" class="nchip" data-memo="${esc(t)}" data-field="famRel">${esc(t)}</button>`).join('')}</span>`:'';
   openDlg(`患者情報の修正：${p.name}`,`<p class="hint" style="margin-top:0">変えた所は下の「台帳の記録」に残ります。すでに登録した外出・外泊の記録（その時の病棟など）は書き換えません。</p>
@@ -2474,7 +2643,7 @@ function renderTags(){
   $('#tTable').innerHTML=`<tr><th>タグ番号</th><th>「探す」での名前</th><th>状態</th><th>貸出先</th><th>シリアル</th><th>電池交換日</th><th></th></tr>`+
   (tags.map(t=>{const o=t.outingId&&outings.find(x=>x.id===t.outingId);
     const st=(t.status==='inuse'||t.status==='reserved')?`<b>${TAG_ST[t.status]}</b>`:`<select data-tst="${esc(t.id)}">${['available','missing','maint'].map(k=>`<option value="${k}" ${t.status===k?'selected':''}>${TAG_ST[k]}</option>`).join('')}</select>`;
-    return `<tr><td><b>${esc(t.id)}</b></td><td><input data-tname="${esc(t.id)}" value="${esc(t.findName)}" style="width:150px"></td><td>${st}</td><td>${o?esc(o.name)+(t.status==='reserved'?'（'+fmt(o.departAt)+' 出発予定）':'（'+fmt(o.dueAt)+'まで）'):''}</td><td><input data-tser="${esc(t.id)}" value="${esc(t.serial)}" style="width:150px"></td><td><input type="date" data-tbat="${esc(t.id)}" value="${esc(t.battery)}"></td><td>${(t.status==='inuse'||t.status==='reserved')?'':`<button class="btn sm" data-tdel="${esc(t.id)}">削除</button>`}</td></tr>`;}).join('')||'<tr><td colspan="7">タグが登録されていません</td></tr>');
+    return `<tr><td><b>${esc(t.id)}</b></td><td><input data-tname="${esc(t.id)}" value="${esc(t.findName)}" style="width:150px"></td><td>${st}</td><td>${t.owner?`<span class="own-b">${esc((ownerOf(t)||{}).name||'（台帳にいない人）')}さん 専用</span><br>`:''}${o?esc(o.name)+(t.status==='reserved'?'（'+fmt(o.departAt)+' 出発予定）':'（'+fmt(o.dueAt)+'まで）'):(t.owner&&t.status==='available'?'本人が所持':'')}</td><td><input data-tser="${esc(t.id)}" value="${esc(t.serial)}" style="width:150px"></td><td><input type="date" data-tbat="${esc(t.id)}" value="${esc(t.battery)}"></td><td>${t.owner&&!(t.status==='inuse'||t.status==='reserved')?`<button class="btn sm nw" data-town="${esc(t.id)}">専用をやめる</button> `:''}${(t.status==='inuse'||t.status==='reserved')?'':`<button class="btn sm" data-tdel="${esc(t.id)}">削除</button>`}</td></tr>`;}).join('')||'<tr><td colspan="7">タグが登録されていません</td></tr>');
 }
 async function addTag(id,findName,serial,battery){id=id.trim();if(!id)return false;if(tags.some(t=>t.id===id))return false;const t={id,findName:(findName||id).trim(),serial:serial||'',battery:battery||'',status:'available',outingId:null};tags.push(t);tags.sort(tagSort);await saveTag(t);return true;}
 $('#tAdd').addEventListener('click',async()=>{const pn=$('#tNewId').closest('.panel'),id=$('#tNewId').value.trim();
@@ -2488,7 +2657,10 @@ $('#tTable').addEventListener('change',async e=>{const el=e.target;let t;
   else if(el.dataset.tser){t=tags.find(x=>x.id===el.dataset.tser);t.serial=el.value.trim();}
   else if(el.dataset.tbat){t=tags.find(x=>x.id===el.dataset.tbat);t.battery=el.value;}
   if(t){await saveTag(t);toast('保存しました',1500);}});
-$('#tTable').addEventListener('click',async e=>{const b=e.target.closest('[data-tdel]');if(!b)return;if(!await askConfirm(`タグ ${b.dataset.tdel} を削除しますか？`))return;await dbDel('tags',b.dataset.tdel);tags=tags.filter(t=>t.id!==b.dataset.tdel);renderTags();});
+$('#tTable').addEventListener('click',async e=>{const ow=e.target.closest('[data-town]');if(ow){const t=tags.find(x=>x.id===ow.dataset.town);const p=ownerOf(t);
+    if(!t||!await askConfirm(`タグ ${t.id} を${p?p.name+' さんの':''}専用からやめますか？（ほかの人にも渡せるタグに戻ります。タグを本人から受け取ってください）`))return;
+    t.owner=null;await saveTag(t);if(p){ptLog(p,`専用タグ ${t.id} をやめる（タグ管理）`);await dbPut('patients',p);}renderTags();toast(`タグ ${t.id} を専用からやめました`);return;}
+  const b=e.target.closest('[data-tdel]');if(!b)return;if(!await askConfirm(`タグ ${b.dataset.tdel} を削除しますか？`))return;await dbDel('tags',b.dataset.tdel);tags=tags.filter(t=>t.id!==b.dataset.tdel);renderTags();});
 
 /* ---------- 設定・データ ---------- */
 function renderSettings(){updateSwInfo();renderThemePanel();$('#sDest').value=(settings.destPresets||[]).join('\n');$('#sRel').value=(settings.relPresets||[]).join('\n');$('#sPre').value=settings.preMin;$('#sRe').value=settings.realertMin;$('#sVol').value=settings.volume;updateVolWarn();$('#sEsc').value=settings.escalateMin;$('#sIdle').value=settings.idleMin;$('#sBk').value=settings.backupHour;$('#sQf').value=settings.quietFrom;$('#sQt').value=settings.quietTo;$('#sPh').value=(settings.printHours||[]).join(',');$('#sMask').checked=!!settings.mask;renderNurseMgr();
@@ -2526,6 +2698,266 @@ $('#bkIn').addEventListener('change',async e=>{const f=e.target.files[0];e.targe
 $('#wipe').addEventListener('click',async()=>{if(!await askConfirm('すべての記録・患者台帳・タグ・写真を削除します。元に戻せません。'))return;if(!await askConfirm('本当に削除しますか？'))return;
   await dbClear('outings');await dbClear('tags');await dbClear('photos');await dbClear('patients');Object.keys(photoURL).forEach(dropPhotoURL);outings=[];tags=[];patients=[];lastSig='';tick();toast('削除しました');});
 
+/* ---------- 0.2.0 いつもの外出（短時間・くり返しの外出を名前のボタンで） ---------- */
+// 患者台帳に「いつもの外出」（行き先・帰院予定の決め方・専用タグ）を覚えさせ、当日は名前の「出発」を押して服装を確かめ、看護師名を選んで出発する。
+// 服装の写真は混む前に撮っておける（photos ストアに 'prep:患者の台帳id' で置く）。出発でその外出の写真に移し、帰院で消える（これまでと同じ）。
+// 使わなかった写真は日付が変わったら（0時）消す。専用タグは患者がずっと持つ（tags の owner に患者の台帳id）。帰院で回収しない。
+const IT_DEF={dest:'喫煙'};
+// 0.3.0：帰院予定は病棟の決まり（アプリ全体で1つ。「いつもの外出」タブの「帰院の決まり」で変えられる）
+//  午前（午前の帰院時刻 amEnd より前）：初めは amEnd（例 11:30）
+//  午後（amEnd〜pmEnd）：初めは出発の pmPlus 分後（例 60分）。ただし pmEnd（例 16:00）まで pmPlus 分を切っていたら pmEnd
+//  pmEnd を過ぎた後：決まった時刻はなく、出発の pmPlus 分後
+const IT_RULE_DEF={amEnd:'11:30',pmEnd:'16:00',pmPlus:60};
+const itRule=()=>({...IT_RULE_DEF,...(settings.itRule||{})});
+const IT_PLUS=[30,45,60,90];
+const prepKey=id=>'prep:'+id;
+let prepSet=new Set(),prepDay='',itPrepMode=false,itPhotoFor=null,itSig='',itTok=0;
+const itOn=p=>!!(p&&p.itsumo&&p.itsumo.on&&!isDis(p));
+const itConf=p=>({...IT_DEF,...((p&&p.itsumo)||{})});
+const itList=()=>patients.filter(itOn).sort((a,b)=>String(a.ward||'').localeCompare(String(b.ward||''),'ja')||String(a.kana||a.name).localeCompare(String(b.kana||b.name),'ja'));
+const ownedTag=p=>p?tags.find(t=>t.owner===p.id):null;
+const ownerOf=t=>t&&t.owner?patients.find(p=>p.id===t.owner):null;
+const tagFree=(t,pt)=>!t.owner||(pt&&t.owner===pt.id);   // 専用タグは、その人の登録の時だけ選べる
+const hasPrep=p=>!!(p&&prepSet.has(p.id)&&p.itsumoPhotoAt&&toDateInput(p.itsumoPhotoAt)===toDateInput(Date.now()));
+const itActive=p=>outings.find(o=>isActive(o)&&(o.patientId===p.id||(p.pid&&o.pid===p.pid)));
+const itTodayBack=p=>{const t=toDateInput(Date.now());return outings.filter(o=>o.status==='returned'&&(o.patientId===p.id||(p.pid&&o.pid===p.pid))&&toDateInput(o.returnedAt)===t).sort((a,b)=>b.returnedAt-a.returnedAt);};
+const hm=t=>{const d=new Date(t);return pad(d.getHours())+':'+pad(d.getMinutes());};
+// 帰院予定の候補（いちばん目が初めから選ばれている）
+// 帰院予定の候補。初めに選ぶもの（def:true）は上の決まりのとおり。決まった時刻がある時は、それより後の「+○分」は出さない
+function itDueOpts(p,now){const r=itRule(),M=60000,out=[],ceil=t=>Math.ceil(t/M)*M;
+  const am=tkAtHM(now,r.amEnd),pm=tkAtHM(now,r.pmEnd);
+  const lim=now<am?{at:am,label:`${r.amEnd}（午前の帰院時刻）`}:now<pm?{at:pm,label:`${r.pmEnd}（午後の帰院時刻）`}:null;
+  let def;
+  if(!lim)def=ceil(now+r.pmPlus*M);
+  else if(lim.at===am)def=am;
+  else def=pm-now<r.pmPlus*M?pm:ceil(now+r.pmPlus*M);
+  const plus=[...new Set([...IT_PLUS,+r.pmPlus])].sort((a,b)=>a-b);
+  for(const m of plus){const at=ceil(now+m*M);if(lim&&at>=lim.at)continue;out.push({at,label:`+${m}分（${hm(at)}）`,def:at===def});}
+  if(lim)out.push({at:lim.at,label:lim.label,def:lim.at===def});
+  if(!out.some(x=>x.def))out.unshift({at:def,label:`+${r.pmPlus}分（${hm(def)}）`,def:true});
+  return out;}
+function itDueText(p,now){now=now||Date.now();const d=itDueOpts(p,now).find(x=>x.def);const r=itRule();
+  return /午前|午後/.test(d.label)?`${hm(d.at)}まで`:`+${r.pmPlus}分`;}
+
+// 撮っておいた写真の見直し（起動時・日付が変わった時・復元の後）。今日の写真で、台帳にいる人の分だけ残す
+async function purgePrep(){
+  const today=toDateInput(Date.now());const keys=await dbKeys('photos');const keep=new Set();
+  for(const k of keys){if(typeof k!=='string'||!k.startsWith('prep:'))continue;const id=k.slice(5);const p=patients.find(x=>x.id===id);
+    if(p&&!isDis(p)&&p.itsumoPhotoAt&&toDateInput(p.itsumoPhotoAt)===today)keep.add(id);else{await dbDel('photos',k);dropPhotoURL(k);}}
+  for(const p of patients){if(p.itsumoPhotoAt&&!keep.has(p.id)){p.itsumoPhotoAt=null;await dbPut('patients',p);}}
+  prepSet=keep;prepDay=today;itSig='';
+}
+async function dropPrep(p){await dbDel('photos',prepKey(p.id));dropPhotoURL(prepKey(p.id));prepSet.delete(p.id);if(p.itsumoPhotoAt){p.itsumoPhotoAt=null;await dbPut('patients',p);}}
+
+/* タグの行（出発・帰院の画面で大きく見せる） */
+function itTagRow(t,going){return t?`<b>タグ</b><span><span class="it-tagbig">${esc(t.id)}</span> <b class="nw">専用・本人が持っています</b> <span class="nw">（${going?'渡す・回収はなし':'回収しません'}）</span></span>`
+  :`<b>タグ</b><span><span class="it-tagbig none">タグなし</span> （タグを持たずに${going?'出かけます':'出かけています'}）</span>`;}
+/* 画面 */
+function itTileHTML(p,now){
+  const o=itActive(p),c=itConf(p),t=ownedTag(p);let cls='',st='';
+  const tagHtml=t?`<span class="it-tag">${esc(t.id)} 専用</span>`:o&&o.tagId?`<span class="it-tag">${esc(o.tagId)} 貸出中</span>`:'<span class="it-tag none">専用タグなし</span>';
+  const phKey=o&&o.hasPhoto?o.id:(hasPrep(p)?prepKey(p.id):'');
+  const ph=phKey?`<div class="it-ph"><img data-itph="${esc(phKey)}" alt="服装写真"></div>`:'<div class="it-noph">写真<br>まだ</div>';
+  if(itPrepMode){
+    if(hasPrep(p))st=`<span class="it-okt">✓ 写真 ${hm(p.itsumoPhotoAt)}</span><button type="button" class="btn it-b" data-itsnap="${p.id}">📷 写真を撮る</button>`;
+    else if(o)st=`<span class="it-sub">外出中</span><span></span>`;
+    else st=`<span class="it-warnt">写真まだ</span><button type="button" class="btn pri it-b" data-itsnap="${p.id}">📷 撮る</button>`;
+  }else if(o){const s=stateOf(o,now);
+    if(s==='overdue'||s==='search'){cls='over';st=`<span class="it-badt">⚠ ${s==='search'?'捜索中':dur(now-o.dueAt)+'過ぎ'}</span><button type="button" class="btn ok it-b" data-itback="${o.id}">帰院</button>`;}
+    else{cls='out';st=`<span class="it-outt">${hm(o.dueAt)}まで あと${Math.max(0,Math.ceil((o.dueAt-now)/60000))}分</span><button type="button" class="btn ok it-b" data-itback="${o.id}">帰院</button>`;}
+  }else{const b=itTodayBack(p)[0];
+    st=`<span class="${hasPrep(p)?'it-sub':'it-warnt'}">${hasPrep(p)?'写真 '+hm(p.itsumoPhotoAt):'写真まだ'}${b?`<small>（今日 ${hm(b.returnedAt)} 帰院）</small>`:''}</span><button type="button" class="btn pri it-b" data-itgo="${p.id}">出発</button>`;}
+  return `<div class="it-t ${cls}" data-itp="${p.id}">${ph}<div class="it-hd"><div class="it-nm">${esc(p.name)}</div><div class="it-meta">${tagHtml}${esc(wardText(p))}</div><div class="it-meta it-m2"><span>${esc(c.dest)}・${esc(itDueText(p,now))}</span>${itPrepMode?'':`<button type="button" class="it-edit" data-itedit="${p.id}" title="この人の「いつもの外出」を変える">変更</button>`}</div></div><div class="it-st">${st}</div></div>`;
+}
+function itSigOf(now){const m=Math.floor(now/60000);return itPrepMode+'#'+m+'#'+JSON.stringify(settings.itRule||{})+'#'+itList().map(p=>{const o=itActive(p);return p.id+':'+(o?o.id+stateOf(o,now)+(o.hasPhoto?1:0):'-')+':'+(hasPrep(p)?p.itsumoPhotoAt:0)+':'+(ownedTag(p)||{}).id+':'+itTodayBack(p).length+':'+JSON.stringify(p.itsumo);}).join('|');}
+async function renderItsumo(force){
+  const now=Date.now(),sig=itSigOf(now);$('#cntItsumo').textContent=itList().length;
+  if(!force&&sig===itSig)return;itSig=sig;
+  const list=itList();const outN=list.filter(p=>itActive(p)).length,overN=list.filter(p=>{const o=itActive(p);return o&&['overdue','search'].includes(stateOf(o,now));}).length;
+  const prepN=list.filter(hasPrep).length;
+  $('#itTitle').textContent=itPrepMode?'📷 写真の準備':'いつもの外出';
+  $('#itHelp').textContent=itPrepMode?'混む前に一人ずつ撮っておきます。その日の出発では、この写真と今の服装を看護師が見比べます。撮っておいた写真は0時に消えます（外出の記録の写真は帰院で消えます）。'
+    :'「出発」を押し、服装が写真と同じか確かめて出発します。戻ったら「帰院」。行き先やタグを変える時は、名前の下の「変更」。';
+  $('#itPrepBtn').textContent=itPrepMode?'準備を終える':'📷 写真の準備';$('#itPrepBtn').classList.toggle('pri',itPrepMode);$('#itMembers').hidden=itPrepMode;$('#itRuleBtn').hidden=itPrepMode;
+  $('#itSum').innerHTML=itPrepMode?`<span class="g">写真あり ${prepN}人</span><span class="o">写真まだ ${list.length-prepN-list.filter(p=>!hasPrep(p)&&itActive(p)).length}人</span>`
+    :`<span>出発前 ${list.length-outN}人</span><span class="o">外出中 ${outN-overN}人</span>${overN?`<span class="r">帰院予定を過ぎ ${overN}人</span>`:''}<span>写真の準備 ${prepN}／${list.length}人</span>`;
+  $('#itGrid').innerHTML=list.map(p=>itTileHTML(p,now)).join('')||'<div class="empty">「いつもの外出」の人がまだいません。「人を足す・外す」から選んでください。</div>';
+  const tok=++itTok;   // 写真を読む間に新しく作り直したら、古い方は手を止める
+  for(const img of $$('#itGrid img[data-itph]')){const u=await getPhotoURL(img.dataset.itph);if(tok!==itTok)return;if(u)img.src=u;else{const w=img.closest('.it-ph');if(w)w.outerHTML='<div class="it-noph">写真<br>まだ</div>';}}
+}
+$('#itPrepBtn').addEventListener('click',()=>{itPrepMode=!itPrepMode;renderItsumo(true);});
+$('#itMembers').addEventListener('click',()=>dlgItPick());
+$('#itRuleBtn').addEventListener('click',()=>dlgItRule());
+$('#itGrid').addEventListener('click',e=>{const g=e.target.closest('[data-itgo]'),b=e.target.closest('[data-itback]'),s=e.target.closest('[data-itsnap]'),ed=e.target.closest('[data-itedit]');
+  if(ed)dlgItSet(patients.find(p=>p.id===ed.dataset.itedit));
+  else if(g)dlgItGo(patients.find(p=>p.id===g.dataset.itgo));
+  else if(b){const o=outings.find(x=>x.id===b.dataset.itback);if(o)dlgItBack(o);}
+  else if(s){itPhotoFor=s.dataset.itsnap;$('#itPhotoIn').click();}
+  else{const ph=e.target.closest('.it-ph img');if(ph&&ph.src)openDlg('服装写真',`<img src="${ph.src}" style="width:100%;border-radius:8px" alt="服装写真"><p class="hint">撮っておいた写真は0時に消えます。外出の記録の写真は帰院で消えます。</p>`,[{label:'閉じる'}]);}});
+$('#itPhotoIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';const p=patients.find(x=>x.id===itPhotoFor);itPhotoFor=null;if(!f||!p)return;
+  try{const b=await compress(f);await dbPut('photos',b,prepKey(p.id));dropPhotoURL(prepKey(p.id));p.itsumoPhotoAt=Date.now();await dbPut('patients',p);prepSet.add(p.id);prepDay=toDateInput(Date.now());
+    renderItsumo(true);toast(`${p.name} さんの服装写真を撮りました（0時に消えます）`,2500);}catch(err){toast('写真を読み込めませんでした');}});
+
+/* 出発 */
+function dlgItGo(p){
+  if(!p)return;const now=Date.now();
+  if(itActive(p)){toast(`${p.name} さんはすでに外出・外泊中です`);return;}
+  const c=itConf(p),t=ownedTag(p),cs=consentState(p),opts=itDueOpts(p,now);let shot=null,shotURL=null;
+  const pre=hasPrep(p);
+  // 0.3.0：専用タグのない人は、渡すタグを選ぶ（同意書の取得日が台帳にある人だけ）。渡さない時は「タグなし」を押す
+  const lendAv=t?[]:tags.filter(x=>x.status==='available'&&!x.owner).sort((a,b)=>String(a.id).localeCompare(String(b.id),'ja',{numeric:true}));
+  const canLend=!t&&cs.st==='ok'&&lendAv.length>0;
+  const lendNote=t?'':cs.st==='withdrawn'?`同意を撤回しているため（${ymd(cs.date)}）、タグは渡せません。`:cs.st!=='ok'?'同意書の取得日が患者台帳にないため、タグは渡せません。':!lendAv.length?'今、渡せるタグがありません（タグ管理で確かめてください）。':'';
+  openDlg(`${p.name}　の出発`,`
+    <div class="it-dsub">${esc(wardText(p))}${p.pid?'・ID '+esc(p.pid):''}</div>
+    <div class="it-drow"><div class="it-dph" id="itGoPh">${pre?'<img alt="服装写真">':'<div class="it-noph big">写真<br>まだ</div>'}</div>
+      <div><div class="it-q" id="itGoQ">${pre?`今の服装は、この写真（${hm(p.itsumoPhotoAt)}）と<span class="nw">同じですか</span>`:'撮っておいた写真がありません。<span class="nw">今、撮ってください。</span>'}</div>
+        <label class="btn it-cam">${pre?'服装がちがう（撮り直す）':'📷 撮る'}<input type="file" accept="image/*" capture="environment" id="itGoIn" hidden></label>
+        <div class="it-kv">${t?itTagRow(t,true):canLend?`<b>タグ</b><span id="itLendShow"><span class="it-sub">下で選んでください</span></span>`:itTagRow(null,true)}<b>行き先</b><span>${esc(c.dest)}（同行なし）</span><b>出発</b><span>${hm(now)}（今）</span></div></div></div>
+    ${canLend?`<div class="it-lbl">渡すタグ<span class="req">必須</span><span class="it-sub" style="font-weight:600;font-size:13px;margin-left:8px">渡さない時は「タグなし」</span></div>
+    <div class="seg it-lend" id="itLendSeg">${lendAv.map(x=>`<button type="button" class="btn" data-itlend="${esc(x.id)}">${esc(x.id)}</button>`).join('')}<button type="button" class="btn" data-itlend="">タグなし</button></div>
+    <input type="hidden" name="lend" value="-">`:lendNote?`<p class="hint" style="margin:6px 0 0">${esc(lendNote)}</p>`:''}
+    <div class="it-lbl">帰院予定</div><div class="seg it-due">${opts.map(x=>`<button type="button" class="btn${x.def?' on':''}" data-itdue="${x.at}">${esc(x.label)}</button>`).join('')}</div>
+    <input type="hidden" name="due" value="${opts.find(x=>x.def).at}">
+    <label>確認した看護師<span class="req">必須</span><input name="nurse" list="nurseList" value="${esc(settings.itsumoNurse||'')}"></label>
+    ${t&&cs.st!=='ok'?`<p class="warnbox">${cs.st==='withdrawn'?`この人は ${ymd(cs.date)} に同意を撤回しています。患者台帳の「いつもの外出」で専用タグを外してください。`:'同意書の取得日が患者台帳にありません。専用タグを持たせるには、患者台帳で「取得日を入れる」を先にしてください。'}</p>`:''}`,
+  [{label:'やめる'},{label:'出発',cls:'ok big',onClick:async f=>{
+    const nurse=val(f,'nurse'),due=+val(f,'due'),at=Date.now();const E=[];
+    if(!nurse)E.push(['nurse','確認した看護師を選んでください']);
+    if(!(due>at))E.push([null,'帰院予定が過ぎています。帰院予定のボタンを選び直してください']);
+    if(t&&cs.st!=='ok')E.push([null,cs.st==='withdrawn'?'同意を撤回しているため、専用タグを持たせて出発できません（患者台帳で専用タグを外してください）':'同意書の取得日が患者台帳にないため出発できません（患者台帳で取得日を入れてください）']);
+    if(itActive(p))E.push([null,`${p.name} さんはすでに外出・外泊中です`]);
+    if(t&&!(t.status==='available'))E.push([null,`専用タグ ${t.id} は今「${TAG_ST[t.status]||t.status}」です。タグ管理で確かめてください`]);
+    const lendId=canLend?val(f,'lend'):'';let lt=null;
+    if(canLend&&lendId==='-')E.push([$('#itLendSeg'),'渡すタグを選んでください（渡さない時は「タグなし」）']);
+    else if(lendId){lt=tags.find(x=>x.id===lendId);if(!lt||lt.status!=='available'||lt.owner)E.push([$('#itLendSeg'),`タグ ${lendId} は今は使えません。ほかのタグを選んでください`]);}
+    if(E.length)return fieldErrs(f,E);
+    const gt=t||lt;   // 持たせるタグ（専用 または 今回だけ渡す）
+    let blob=shot;if(!blob&&pre)blob=await dbGet('photos',prepKey(p.id));
+    const o={id:uid(),name:p.name,pid:p.pid||'',kana:p.kana||'',sex:p.sex||'',age:ageOf(p)||'',ward:p.ward||'',adm:p.adm||'',kind:'外出',departAt:at,dueAt:due,dueAtOriginal:due,
+      dest:c.dest,selfTel:p.selfTel||'',famName:p.famName||'',famRel:p.famRel||'',famTel:p.famTel||'',alone:true,compName:'',compRel:'',compTel:'',clothes:'',
+      tagId:gt?gt.id:'',consent:!!gt,consentDate:gt?cs.date:'',departNurse:nurse,note:'いつもの外出',status:'out',createdAt:at,hasPhoto:!!blob,itsumo:true,tagOwned:!!t,log:[]};
+    addLog(o,'外出に出発（いつもの外出）'+(t?`（専用タグ ${t.id}・同意書 ${ymd(o.consentDate)} 取得）`:lt?`（タグ ${lt.id} を渡す・同意書 ${ymd(o.consentDate)} 取得）`:'（タグなし）'),nurse);
+    if(blob)addLog(o,shot?'服装写真を登録（出発時に撮影）':`服装写真を確認（${hm(p.itsumoPhotoAt)} に撮影したもの）`,nurse);
+    o.patientId=(await upsertPatient(o,p.id)).id;
+    await saveOuting(o);if(blob)await dbPut('photos',blob,o.id);
+    // 0.5.1（先生の決定 2026-11-19）：撮っておいた写真は帰院の後も0時まで残し、その日の次の出発で見比べる。
+    // 出発の画面で撮り直した時は、その写真を撮っておいた写真として置き換える（次の出発は新しい服装と見比べる）。外出の記録の写真は帰院で消える。
+    if(shot){await dbPut('photos',shot,prepKey(p.id));dropPhotoURL(prepKey(p.id));p.itsumoPhotoAt=at;prepSet.add(p.id);prepDay=toDateInput(at);await dbPut('patients',p);}
+    if(gt){gt.status='inuse';gt.outingId=o.id;await saveTag(gt);}
+    outings.push(o);settings.itsumoNurse=nurse;rememberNurse(nurse);if(shotURL)URL.revokeObjectURL(shotURL);
+    lastSig='';itSig='';await tick();toast(`${p.name} さんが出発しました（帰院予定 ${hm(due)}）`);
+  }}]);
+  const goBtn=$('#dlgActions').lastElementChild;const label=()=>{goBtn.textContent=(shot||pre?'服装は同じ。出発':'写真なしで出発')+`（${hm(Date.now())}）`;};label();
+  if(pre)getPhotoURL(prepKey(p.id)).then(u=>{const im=$('#itGoPh img');if(im&&u)im.src=u;});
+  if(canLend)$('#itLendSeg').addEventListener('click',e=>{const b=e.target.closest('[data-itlend]');if(!b)return;$$('#itLendSeg [data-itlend]').forEach(x=>x.classList.toggle('on',x===b));
+    $('#dlgForm').elements.lend.value=b.dataset.itlend;$('#itLendSeg').classList.remove('invalid');$('#dlgBody').querySelectorAll('.ferr').forEach(x=>x.remove());
+    $('#itLendShow').innerHTML=b.dataset.itlend?`<span class="it-tagbig">${esc(b.dataset.itlend)}</span> <span class="nw">（今回だけ渡す・帰院で回収）</span>`:'<span class="it-tagbig none">タグなし</span> <span class="nw">（タグを持たずに出かけます）</span>';});
+  $('#dlgBody').querySelector('.it-due').addEventListener('click',e=>{const b=e.target.closest('[data-itdue]');if(!b)return;$$('#dlgBody [data-itdue]').forEach(x=>x.classList.toggle('on',x===b));$('#dlgForm').elements.due.value=b.dataset.itdue;});
+  $('#itGoIn').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+    try{shot=await compress(f);if(shotURL)URL.revokeObjectURL(shotURL);shotURL=URL.createObjectURL(shot);$('#itGoPh').innerHTML=`<img src="${shotURL}" alt="服装写真">`;
+      $('#itGoQ').textContent='今、撮った写真で出発します。';e.target.closest('label').firstChild.textContent='撮り直す';label();}catch(err){toast('写真を読み込めませんでした');}});
+}
+
+/* 帰院（看護師名を選ぶ） */
+function dlgItBack(o){
+  const t=o.tagId&&tags.find(x=>x.id===o.tagId),own=!!(t&&t.owner&&t.owner===o.patientId);
+  openDlg(`${o.name}　の帰院`,`
+    <div class="it-kv">${own?itTagRow(t,false):o.tagId?`<b>タグ</b><span><span class="it-tagbig">${esc(o.tagId)}</span>（貸し出したタグ。下で回収を確かめます）</span>`:itTagRow(null,false)}<b>出発</b><span>${hm(o.departAt)}（${esc(o.dest||'')}）</span><b>帰院予定</b><span>${hm(o.dueAt)}</span><b>帰院</b><span>${hm(Date.now())}（今）</span></div>
+    <label>確認した看護師<span class="req">必須</span><input name="nurse" list="nurseList" value="${esc(settings.itsumoNurse||'')}"></label>
+    ${tagRetHTML(o)}
+    <div class="it-lbl">帰院時の確認<span class="hint" style="font-weight:500;margin-left:8px">初めは「問題なし」。何かあれば「問題あり」</span></div>
+    ${rcBlockHTML()}
+    ${o.hasPhoto?`<p class="warnbox">帰院を登録すると、この外出の記録の服装写真は消えます（元に戻せません）。${hasPrep(patients.find(x=>x.id===o.patientId))?'撮っておいた写真は、その日の次の出発のため0時まで残ります。':''}</p>`:''}
+    <p style="margin:6px 0 0"><button type="button" class="linkbtn" id="itBackMore">帰院時刻を変える・特記事項を書く</button></p>`,
+  [{label:'やめる'},{label:'帰院',cls:'ok big',onClick:async f=>{
+    const nurse=val(f,'nurse');if(!nurse)return fieldErrs(f,[['nurse','確認した看護師を選んでください']]);
+    const at=Date.now();o.status='returned';o.returnedAt=at;o.returnNurse=nurse;o.rc=rcRead(f);o.rcNg=RC_ITEMS.some(([k])=>o.rc[k].ng);
+    addLog(o,'帰院（いつもの外出）',nurse);addLog(o,'帰院時確認：'+rcText(o),nurse);rememberNurse(nurse);settings.itsumoNurse=nurse;saveSettings();
+    if(o.hasPhoto){await dbDel('photos',o.id);dropPhotoURL(o.id);o.hasPhoto=false;o.photoDeletedAt=Date.now();addLog(o,'服装写真を削除（自動）');}
+    if(o.tagId)await itTagOnReturn(o,own?true:!!f.elements.tagBack?.checked,nurse,!!f.elements.tagLost?.checked);
+    await saveOuting(o);lastSig='';itSig='';await tick();toast(`${o.name} さんの帰院を登録しました`+(o.photoDeletedAt?'（写真は削除済み）':'')+(o.rcNg?'（帰院時の確認：問題あり）':''));
+  }}]);
+  $('#dlgActions').lastElementChild.textContent=`帰院（${hm(Date.now())}）`;
+  rcWire($('#dlgBody'));tagRetWire($('#dlgBody'));
+  $('#itBackMore').addEventListener('click',()=>dlgReturn(o));
+}
+// 帰院の時のタグ：専用タグは本人が持ったまま（貸出中を解き、回収の扱いにしない）。それ以外は回収したかどうか
+// 0.4.2：帰院のタグの欄（回収した／紛失した はどちらか一方だけ。専用タグは「紛失した」だけ）
+function tagRetHTML(o){if(!o.tagId)return '';const own=!!tags.find(x=>x.id===o.tagId&&x.owner&&x.owner===o.patientId);
+  return `<div class="tagret">${own?`<span class="hint" style="margin:0">専用タグ <b>${esc(o.tagId)}</b> は本人が持ったまま（回収しません）</span>`:`<label class="consent"><input type="checkbox" name="tagBack" checked>タグ <b>${esc(o.tagId)}</b> を回収した</label>`}
+    <label class="consent lostchk"><input type="checkbox" name="tagLost">${own?'専用タグを':'タグを'}紛失した</label></div>`;}
+function tagRetWire(root){const b=root.querySelector('[name=tagBack]'),l=root.querySelector('[name=tagLost]');if(!l)return;
+  l.addEventListener('change',()=>{if(l.checked&&b)b.checked=false;});if(b)b.addEventListener('change',()=>{if(b.checked)l.checked=false;});}
+async function itTagOnReturn(o,back,nurse,lost){const t=tags.find(x=>x.id===o.tagId);const own=!!(t&&t.owner&&t.owner===o.patientId);
+  if(lost){if(t){t.outingId=null;t.status='lost';await saveTag(t);}o.tagLost=true;o.tagReturned=false;o.tagKept=false;addLog(o,`${own?'専用タグ':'タグ'} ${o.tagId} 紛失`,nurse);return;}
+  if(t){t.outingId=null;t.status=own||back?'available':'missing';await saveTag(t);}
+  if(own){o.tagKept=true;addLog(o,`専用タグ ${o.tagId} は本人が持ったまま`,nurse);}
+  else{addLog(o,back?`タグ ${o.tagId} 回収`:`タグ ${o.tagId} 未回収`,nurse);o.tagReturned=!!back;}}
+
+/* 帰院の決まり（アプリ全体） */
+function itRuleText(){const r=itRule();return `午前は${r.amEnd}、午後は${r.pmPlus}分後（${r.pmEnd}まで${r.pmPlus}分を切ったら${r.pmEnd}）`;}
+function dlgItRule(){const r=itRule();
+  openDlg('帰院予定の決まり（いつもの外出）',`<p class="hint" style="margin-top:0">出発の画面で初めに選ばれる帰院予定です。出発の画面で選び直すこともできます。</p>
+    <div class="grid"><label>午前の帰院時刻<input type="time" name="amEnd" value="${esc(r.amEnd)}"></label>
+      <label>午後の帰院時刻<input type="time" name="pmEnd" value="${esc(r.pmEnd)}"></label>
+      <label>午後の帰院予定（出発から）<select name="pmPlus">${IT_PLUS.map(m=>`<option value="${m}"${m===+r.pmPlus?' selected':''}>${m}分後</option>`).join('')}</select></label></div>
+    <p class="hint" style="margin:10px 0 2px">いまの決まり（保存すると変わります）</p>
+    <ul class="hint" style="margin:0;padding-left:1.2em"><li>${esc(r.amEnd)} より前の出発 → <b>${esc(r.amEnd)}</b></li><li>${esc(r.amEnd)} 以降の出発 → <b>${r.pmPlus}分後</b>（<span class="nw">${esc(r.pmEnd)} まで${r.pmPlus}分を切ったら ${esc(r.pmEnd)}</span>）</li><li>${esc(r.pmEnd)} 以降の出発 → <b>${r.pmPlus}分後</b></li></ul>`,
+  [{label:'やめる'},{label:'保存',cls:'pri',onClick:async f=>{const am=val(f,'amEnd'),pm=val(f,'pmEnd'),pl=+val(f,'pmPlus')||60,E=[];
+    if(!/^\d{2}:\d{2}$/.test(am))E.push(['amEnd','午前の帰院時刻を入れてください']);
+    if(!/^\d{2}:\d{2}$/.test(pm))E.push(['pmEnd','午後の帰院時刻を入れてください']);
+    else if(am&&pm<=am)E.push(['pmEnd','午後の帰院時刻は、午前の帰院時刻より後にしてください']);
+    if(E.length)return fieldErrs(f,E);
+    settings.itRule={amEnd:am,pmEnd:pm,pmPlus:pl};await saveSettings();itSig='';renderItsumo(true);toast('帰院予定の決まりを保存しました：'+itRuleText(),4000);}}]);}
+
+/* 人を足す・外す（台帳から選ぶ） */
+function dlgItPick(){
+  openDlg('「いつもの外出」の人を足す・外す',`<div class="it-pnew"><button type="button" class="btn pri" id="itNewPt">＋ 台帳にない人を登録して足す</button><span class="hint" style="margin:0">台帳にいる人は、下の一覧の「足す」</span></div>
+    <input id="itQ" placeholder="台帳にいる人を、氏名・ふりがな・IDで絞り込み" style="width:100%"><div id="itPickList" class="it-pick"></div>
+    <p class="hint">外すときは、その人の「設定」→「しない（外す）」。</p>`,[{label:'閉じる'}]);
+  $('#itNewPt').addEventListener('click',()=>dlgPtNew({itsumo:true}));
+  const draw=()=>{const q=$('#itQ').value.trim();const l=patients.filter(p=>!isDis(p)&&matchQ(p,q)).sort((a,b)=>(itOn(b)-itOn(a))||String(a.kana||a.name).localeCompare(String(b.kana||b.name),'ja')).slice(0,40);
+    $('#itPickList').innerHTML=l.map(p=>`<div class="it-prow"><b>${esc(p.name)}</b><span class="it-sub">${esc(wardText(p))}${p.pid?'・ID '+esc(p.pid):''}</span>${itOn(p)?`<span class="lbl lbl-ok">いつもの外出</span>`:''}<span class="sp"></span><button type="button" class="btn sm${itOn(p)?'':' pri'}" data-itset="${p.id}">${itOn(p)?'設定':'足す'}</button></div>`).join('')||'<p class="hint">該当する人がいません（患者台帳に入院中の人がいないか、絞り込みに合う人がいません）</p>';};
+  $('#itQ').addEventListener('input',draw);draw();
+  $('#itPickList').addEventListener('click',e=>{const b=e.target.closest('[data-itset]');if(b)dlgItSet(patients.find(p=>p.id===b.dataset.itset));});
+}
+/* その人の「いつもの外出」の設定 */
+function dlgItSet(p){
+  if(!p)return;const c=itConf(p),cur=ownedTag(p),act=itActive(p);
+  const cand=tags.filter(t=>t.owner===p.id||(!t.owner&&t.status==='available'));
+  const dests=[...new Set(['喫煙',...(settings.destPresets||[])])];
+  openDlg(`${p.name}　の「いつもの外出」`,`
+    <div class="it-lbl">いつもの外出の人にする</div><div class="seg"><label class="btn${(p.itsumo?c.on!==false:true)?' on':''}"><input type="radio" name="itOn" value="1"${(p.itsumo?c.on!==false:true)?' checked':''} hidden>する</label><label class="btn${p.itsumo&&c.on===false?' on':''}"><input type="radio" name="itOn" value="0"${p.itsumo&&c.on===false?' checked':''} hidden>しない（外す）</label></div>
+    <label>行き先<input name="itDest" value="${esc(c.dest)}"></label><div class="nchips mchips">${dests.slice(0,10).map(t=>`<button type="button" class="nchip" data-memo="${esc(t)}" data-field="itDest">${esc(t)}</button>`).join('')}</div>
+    <p class="hint" style="margin:2px 0 6px">同行はなし（単独）として登録します。</p>
+    <div class="it-lbl">帰院予定</div>
+    <p class="hint" style="margin:0 0 6px">病棟の決まりで自動で選びます（出発の画面で選び直せます）。<br><span class="nw">午前は ${esc(itRule().amEnd)}</span>　<span class="nw">午後は ${itRule().pmPlus}分後（${esc(itRule().pmEnd)} まで）</span>　<span class="nw">変える時はタブの「帰院の決まり」</span></p>
+    <div class="it-lbl">専用タグ（ずっと持たせるタグ）</div>
+    <select name="itTag"${act?' disabled':''}><option value="">専用タグなし（その都度渡す・渡さない）</option>${cand.map(t=>`<option value="${esc(t.id)}"${cur&&cur.id===t.id?' selected':''}>${esc(t.id)}${t.findName&&t.findName!==t.id?'（'+esc(t.findName)+'）':''}</option>`).join('')}</select>
+    ${act?'<p class="hint">外出中のため、専用タグは帰院の後で変えられます。</p>':''}
+    <p class="hint">専用タグは、ほかの人の登録では選べなくなり、帰院の時も回収しません。同意書の取得日が台帳にある人だけに持たせられます。</p>`,
+  [{label:'やめる'},{label:'保存',cls:'pri',onClick:async f=>{
+    const on=f.elements.itOn.value!=='0',dest=val(f,'itDest'),tid=act?(cur?cur.id:''):val(f,'itTag');
+    const E=[],cs=consentState(p);
+    if(on&&!dest)E.push(['itDest','行き先を入れてください']);
+    if(on&&tid&&cs.st==='withdrawn')E.push(['itTag',`この人は ${ymd(cs.date)} に同意を撤回しています。専用タグは持たせられません`]);
+    else if(on&&tid&&cs.st!=='ok')E.push(['itTag','同意書の取得日が台帳にありません。患者台帳の「取得日を入れる」を先にしてください']);
+    if(E.length)return fieldErrs(f,E);
+    p.itsumo={on,dest:dest||IT_DEF.dest};
+    const newTid=on?tid:(act&&cur?cur.id:'');
+    if(cur&&cur.id!==newTid){cur.owner=null;await saveTag(cur);}
+    if(newTid&&(!cur||cur.id!==newTid)){const t=tags.find(x=>x.id===newTid);if(t){t.owner=p.id;await saveTag(t);}}
+    ptLog(p,on?`いつもの外出：${p.itsumo.dest}・${newTid?'専用タグ '+newTid:'専用タグなし'}`:'いつもの外出から外す'+(cur&&cur.id!==newTid?`（専用タグ ${cur.id} を外す）`:''));
+    await dbPut('patients',p);if(!on)await dropPrep(p);
+    itSig='';renderItsumo(true);if($('#sec-patients').classList.contains('active'))renderPatients();if($('#sec-tags').classList.contains('active'))renderTags();
+    toast(on?`${p.name} さんを「いつもの外出」にしました`:`${p.name} さんを「いつもの外出」から外しました`);
+  }}]);
+  // ラジオの見た目（.seg の on）
+  $$('#dlgBody .seg').forEach(sg=>sg.addEventListener('change',()=>sg.querySelectorAll('label').forEach(l=>l.classList.toggle('on',l.querySelector('input').checked))));
+}
+$('#ptTable').addEventListener('click',e=>{const b=e.target.closest('[data-ptit]');if(b)dlgItSet(patients.find(p=>p.id===b.dataset.ptit));});
+
 /* ---------- 毎秒の見回り ---------- */
 let lastSig='';let titleFlip=false;
 let lastTickAt=Date.now(),lastAliveSave=0,lastInteract=Date.now(),lastChime=0;
@@ -2551,6 +2983,8 @@ async function tick(){
   if(sig!==lastSig){lastSig=sig;await renderActive();}
   else{$$('[data-count]').forEach(el=>{const o=outings.find(x=>x.id===el.dataset.count);if(o)el.textContent=countText(o,now);});updateTimeline(now);updatePreBadges(now);}
   updatePlans(now);
+  if(prepDay&&toDateInput(now)!==prepDay)await purgePrep();
+  if($('#sec-itsumo').classList.contains('active'))await renderItsumo();else $('#cntItsumo').textContent=itList().length;
   const alerts=act.filter(o=>isAlert(o,now));
   const ban=$('#banner');
   const sounding=alerts.filter(o=>needsSound(o,now));let urgent=false;
@@ -2600,7 +3034,7 @@ $('#soundBtn').addEventListener('click',()=>{const was=soundBtnSeen||$('#soundBt
 $('#muteOn').addEventListener('click',()=>{ensureAudio();soundOnAgain();});
 
 /* ---------- iPad単独動作（オフライン対応） ---------- */
-const APP_VERSION='3.0.0';
+const APP_VERSION='3.1.0';
 {const av=document.getElementById('aboutVer');if(av)av.textContent=APP_VERSION;}
 function updateSwInfo(){const el=$('#swInfo');if(!el)return;
   const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;

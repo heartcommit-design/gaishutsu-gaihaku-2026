@@ -87,7 +87,7 @@ def main():
         # ================= H2（操作の列）・H1 退院 =================
         tab('patients')
         ops = row('テスト 花子').locator('td').nth(1).locator('button').all_inner_texts()
-        assert ops == ['この患者で登録', '修正', '退院', '過去の記録'], ops
+        assert ops == ['この患者で登録', 'いつもの外出', '修正', '退院', '過去の記録'], ops  # 0.2.0：「いつもの外出」を足した
         assert pg.locator('#ptTable [data-ptdel]').count() == 0, '削除ボタンが行に残っている'
         assert '入院中（6人）' in pg.inner_text('#ptSeg') and '退院（0人）' in pg.inner_text('#ptSeg')
         row('テスト 花子').locator('[data-ptdis]').click(); pg.wait_for_timeout(200)
@@ -217,7 +217,7 @@ def main():
         # ================= H7 GO で写真・服装を任意で =================
         tab('plan')
         pg.locator('#planList .card', has_text='テスト 四郎').locator('[data-pact=go]').click(); pg.wait_for_timeout(300)
-        assert '服装の写真（首から下）' in pg.inner_text('#dlgBody')
+        assert '首から下' in pg.inner_text('#dlgBody') and '服装の写真はまだありません' in pg.inner_text('#goPhotoQ')  # 0.4.0：GO の写真の文言を変えた
         pg.set_input_files('#goPhotoInput', PHOTO); pg.wait_for_timeout(500)
         assert pg.locator('#goPhotoPrev img').count() == 1
         pg.fill('#dlgBody textarea[name=goClothes]', '服G 赤いマフラー')

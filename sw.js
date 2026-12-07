@@ -2,7 +2,7 @@
 // 同じドメインに旧版・試す用が置かれても混ざらないよう、本番用だけの名前のキャッシュを使う。
 // 古いキャッシュを消すときも、本番用自身のもの（gaishutsu-honban- で始まる）だけを消す。
 const PREFIX = 'gaishutsu-honban-';
-const CACHE = 'gaishutsu-honban-v3.0.0';
+const CACHE = 'gaishutsu-honban-v3.1.0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
 self.addEventListener('activate', e => {

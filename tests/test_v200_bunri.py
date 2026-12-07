@@ -24,7 +24,7 @@ def main():
     sw = open(os.path.join(APP, 'sw.js'), encoding='utf-8').read()
     man = json.load(open(os.path.join(APP, 'manifest.webmanifest'), encoding='utf-8'))
     v = re.search(r"APP_VERSION='([\d.]+)'", html).group(1)
-    assert v == '3.0.0', v
+    assert v == '3.1.0', v
     assert re.search(r"const CACHE = '([^']+)'", sw).group(1) == f'gaishutsu-honban-v{v}'
     assert "const DB_NAME='gaishutsu_kanri_honban'" in html
     assert "indexedDB.open('gaishutsu_kanri'" not in html, '現行の DB 名で開いている'
@@ -65,7 +65,7 @@ def main():
         keys = pg.evaluate('caches.keys()')
         print('caches', keys)
         assert 'gaishutsu-v1.12.0' in keys, '現行のキャッシュが消された'
-        assert 'gaishutsu-honban-v3.0.0' in keys
+        assert 'gaishutsu-honban-v3.1.0' in keys
         assert 'gaishutsu-honban-v1.0.0' not in keys, '本番用の古いキャッシュが残っている'
         assert 'gaishutsu-shisaku-v2.4.1' in keys, '試す用のキャッシュが消された'
         assert pg.evaluate("caches.open('gaishutsu-v1.12.0').then(c=>c.match('/genkou')).then(r=>r&&r.text())") == 'genkou'

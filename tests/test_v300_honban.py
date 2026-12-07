@@ -1,5 +1,5 @@
 """3.0.0：本格導入版（本番用）を作った。assert で確かめる。
-- 版の2か所（index.html の APP_VERSION と sw.js の CACHE）が 3.0.0 でそろう
+- 版の2か所（index.html の APP_VERSION と sw.js の CACHE）がそろう（3.1.0〜 今の版で確かめる。3.1.0 そのものは test_v310_saishin）
 - IndexedDB 名は gaishutsu_kanri_honban、キャッシュ名は gaishutsu-honban-v3.0.0。
   sw.js は gaishutsu-honban- で始まる自分の古いキャッシュだけを消し、旧版（gaishutsu-v…）・試す用（gaishutsu-shisaku-v…）のキャッシュは消さない
 - index.html・sw.js・manifest に「shisaku」「試作」「ハートコミット」「デモデータ」が無い。デモを作るコードも無い
@@ -55,8 +55,9 @@ def main():
     man_txt = open(os.path.join(APP, 'manifest.webmanifest'), encoding='utf-8').read()
     man = json.loads(man_txt)
     # ---- 版・内部名
-    assert re.search(r"APP_VERSION='([\d.]+)'", html).group(1) == '3.0.0'
-    assert re.search(r"const CACHE = '([^']+)'", sw).group(1) == 'gaishutsu-honban-v3.0.0'
+    V = re.search(r"APP_VERSION='([\d.]+)'", html).group(1)   # 3.1.0〜 版は今の版（3.x）で、2か所がそろっていることを確かめる
+    assert V.startswith('3.'), V
+    assert re.search(r"const CACHE = '([^']+)'", sw).group(1) == f'gaishutsu-honban-v{V}'
     assert re.search(r"const PREFIX = '([^']+)'", sw).group(1) == 'gaishutsu-honban-'
     assert "const DB_NAME='gaishutsu_kanri_honban'" in html
     assert html.count('indexedDB.open(') == 1 and 'indexedDB.open(DB_NAME' in html, '本番用の DB 以外を開いている'
@@ -102,7 +103,7 @@ def main():
         pg.reload(); pg.wait_for_timeout(900)
         assert pg.evaluate('!!navigator.serviceWorker.controller'), 'SW が動いていない'
         keys = pg.evaluate('caches.keys()')
-        assert 'gaishutsu-honban-v3.0.0' in keys and 'gaishutsu-honban-v2.9.9' not in keys, keys
+        assert f'gaishutsu-honban-v{V}' in keys and 'gaishutsu-honban-v2.9.9' not in keys, keys
         assert 'gaishutsu-v1.12.0' in keys and 'gaishutsu-shisaku-v2.4.1' in keys, ('旧版・試す用のキャッシュが消された', keys)
         assert pg.evaluate("caches.open('gaishutsu-shisaku-v2.4.1').then(c=>c.match('/x-tamesu')).then(r=>r&&r.text())") == 'tamesu'
         pg.click('#startOv'); pg.wait_for_timeout(300)
@@ -117,7 +118,7 @@ def main():
         body = pg.inner_text('body')
         for w in ['デモ', '試作', 'ハートコミット']:
             assert w not in body, w
-        assert '3.0.0' in pg.inner_text('#aboutPanel') and '黒田 優' in pg.inner_text('#aboutPanel')
+        assert V in pg.inner_text('#aboutPanel') and '黒田 優' in pg.inner_text('#aboutPanel')
 
         # ---- 新規登録（写真つき）→ 外出中 → 帰院（写真が消える）
         pg.click('nav button[data-tab=new]'); pg.wait_for_timeout(300)

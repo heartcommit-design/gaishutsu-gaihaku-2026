@@ -37,3 +37,12 @@ test_v230_shinki_ui
 test_v240_jikki_shiteki
 test_v241_yotei_tain
 test_v300_honban
+test_v020_itsumo
+test_v030_kiin_kimari
+test_v030_kashidashi
+test_v040_yotei_shashin
+test_v041_kiin_kakunin
+test_v042_kakunin_tag
+test_v050_kanja_touroku
+test_v052_kiin_jikoku
+test_v310_saishin

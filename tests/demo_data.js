@@ -3,6 +3,7 @@
    このファイルはアプリからは読み込まれず、sw.js のキャッシュにも入らない。テストが tests/demo_util.py の demo_in / demo_out で
    ページに読み込み、アプリの関数・変数（patients・outings・tags・settings・addTag・upsertPatient など）を使って入れる。
    中身は試す用 2.4.1 の「デモデータを入れる／消す」と同じ（患者54人・外出・外泊中7人・予定19件・帰院済み10件・職員30人）。
+   3.1.0〜 試作（短時間外出の版）0.5.2 のデモの「いつもの外出」12人（台帳の21〜32人目。専用タグ・9人は撮っておいた写真）も入れる。
    患者・予定・外出には demo:true、足した職員名は settings.demoNurses に覚え、demoOut はそれだけを消す。 */
 (function(){
 if(window.demoIn)return;
@@ -59,7 +60,7 @@ async function demoPlans(list,{now,stf,famOf}){const M=60000,H=3600000,D=8640000
     const o={id:uid(),name:p.name,pid:p.pid,kana:p.kana,sex:p.sex,age:p.age,ward:p.ward,adm:p.adm,kind,departAt:dep,dueAt:due,dueAtOriginal:due,dest,alone:!comp,
       compName:comp?comp.name:'',compRel:comp?rel:'',compTel:comp?comp.tel:'',...famOf(p),clothes:ph||i%2?cl[0]:'',note:'',tagId:'',consent:false,departNurse:stf(),status:'planned',createdAt:now,hasPhoto:ph,demo:true,log:[]};
     if(RSV.includes(i)){const tid='T-'+pad(10+RSV.indexOf(i));if(await addTag(tid)){const nt=tags.find(x=>x.id===tid);nt.demo=true;await saveTag(nt);}
-      const t=tags.find(x=>x.id===tid&&x.status==='available');
+      const t=tags.find(x=>x.id===tid&&x.status==='available'&&!x.owner);
       if(t){if(!p.consentDate){p.consentDate=toDateInput(now-30*D);p.consentLog=[...(p.consentLog||[]),{at:now-30*D,text:'同意書取得日を '+ymd(p.consentDate)+' に登録',by:stf()}];}
         o.tagId=t.id;o.consent=true;o.consentDate=p.consentDate;t.status='reserved';t.outingId=o.id;await saveTag(t);}}
     addLog(o,`${kind}の予定を登録（出発予定 ${fmt(dep)}）`+(o.tagId?`（タグ ${o.tagId} を予約）`:''),o.departNurse);if(ph)addLog(o,'服装写真を登録',o.departNurse);
@@ -84,6 +85,18 @@ async function demoHistory(list,{now,stf}){const M=60000,H=3600000,D=86400000;co
     Object.assign(p,{lastOutAt:dep,lastDest:o.dest,dests:[o.dest],count:Math.max(1,p.count||0),lastComp:{alone:o.alone,compName:o.compName,compRel:o.compRel,compTel:o.compTel}});
     await saveOuting(o);outings.push(o);n++;}
   return n;}
+// 3.1.0（試作 0.2.0 から移した）：デモの「いつもの外出」の人12人（台帳の21〜32人目）。専用タグは T-11 から順に空いている番号（もとから無い時だけ足して「デモ」の印）。9人は服装の写真を撮っておいた状態
+async function demoItsumo(list,{now,D}){let n=0,num=11;
+  for(let k=0;k<12;k++){const p=list[20+k];if(!p||itActive(p))continue;
+    p.consentDate=p.consentDate||toDateInput(now-30*D);if(!(p.consentLog||[]).length)p.consentLog=[{at:now-30*D,text:'同意書取得日を '+ymd(p.consentDate)+' に登録',by:''}];
+    p.itsumo={on:true,dest:'喫煙'};
+    // T-11 から順に、無い番号は足し（「デモ」の印）、あっても空いていればそれを使う（予定で予約中などのタグは飛ばす）
+    let t=null;while(!t&&num<100){const tid='T-'+pad(num++);const ex=tags.find(x=>x.id===tid);
+      if(!ex){if(await addTag(tid)){t=tags.find(x=>x.id===tid);t.demo=true;}}else if(ex.status==='available'&&!ex.owner)t=ex;}
+    if(t){t.owner=p.id;await saveTag(t);}
+    if(k<9){const cl=DEMO_CLOTHES[k%DEMO_CLOTHES.length];await dbPut('photos',await demoClothesBlob(cl[1],cl[2]),prepKey(p.id));dropPhotoURL(prepKey(p.id));p.itsumoPhotoAt=now;prepSet.add(p.id);}
+    await dbPut('patients',p);n++;}
+  prepDay=toDateInput(now);itSig='';return n;}
 window.demoIn=async()=>{
   if(patients.some(x=>x.demo)||outings.some(x=>x.demo)){toast('デモデータはすでに入っています。入れ直す時は先に「デモデータを消す」を押してください。',5000);return;}
   for(let i=1;i<=5;i++)await addTag('T-'+pad(i));
@@ -119,7 +132,7 @@ window.demoIn=async()=>{
   const demo=[{pt:P(0),kind:'外出',departAt:now-150*M,dueAt:now-18*M,dest:'〇〇駅周辺で買い物',alone:true,clothes:'紺のダウン、灰色のズボン、白いスニーカー'},
     {pt:P(1),kind:'外出',departAt:now-110*M,dueAt:now+9*M,dest:'自宅',alone:false,comp:true,clothes:'ベージュのコート、黒いバッグ'},
     {pt:P(2),kind:'外泊',departAt:now-20*H,dueAt:now+26*H,dest:'実家（明石市）',alone:false,comp:true,clothes:'緑のパーカー、ジーンズ'}];
-  for(const d of demo){const p=d.pt;p.consentDate=p.consentDate||toDateInput(now-40*D);const t=tags.find(x=>x.status==='available');
+  for(const d of demo){const p=d.pt;p.consentDate=p.consentDate||toDateInput(now-40*D);const t=tags.find(x=>x.status==='available'&&!x.owner);
     const o={id:uid(),name:p.name,pid:p.pid,kana:p.kana,sex:p.sex,age:p.age,ward:p.ward,adm:p.adm,kind:d.kind,departAt:d.departAt,dueAt:d.dueAt,dueAtOriginal:d.dueAt,dest:d.dest,alone:!d.comp,
       compName:d.comp?p.famName:'',compRel:d.comp?p.famRel:'',compTel:d.comp?p.famTel:'',...famOf(p),clothes:d.clothes,note:'',tagId:t?t.id:'',consent:!!t,consentDate:t?p.consentDate:'',departNurse:stf(),status:'out',createdAt:now,hasPhoto:false,demo:true,log:[]};
     addLog(o,`${o.kind}に出発（デモ）`+(t?`（タグ ${t.id} 貸出）`:''),stf());o.patientId=(await upsertPatient(o,null)).id;if(t){t.status='inuse';t.outingId=o.id;await saveTag(t);}await saveOuting(o);outings.push(o);}
@@ -135,7 +148,7 @@ window.demoIn=async()=>{
     list.push(p);await dbPut('patients',p);patients.push(p);
     // タグは T-06〜T-09 を足して貸し出す（T-04・T-05 は練習の新規登録・予定の出発用に空けておく）。もとから無かったタグだけ「デモ」の印をつけ、デモを消す時に消す
     const tid='T-'+pad(6+i);if(await addTag(tid)){const nt=tags.find(x=>x.id===tid);nt.demo=true;await saveTag(nt);}
-    const t=tags.find(x=>x.id===tid&&x.status==='available')||tags.find(x=>x.status==='available');
+    const t=tags.find(x=>x.id===tid&&x.status==='available'&&!x.owner)||tags.find(x=>x.status==='available'&&!x.owner);
     const o={id:uid(),name:p.name,pid:p.pid,kana:p.kana,sex:p.sex,age:p.age,ward:p.ward,adm:p.adm,kind:b.kind,departAt:b.departAt,dueAt:b.dueAt,dueAtOriginal:b.dueAt,dest:b.dest,alone:false,
       compName:b.comp,compRel:b.rel,compTel:tel,...famOf(p),clothes:b.clothes,note:'',tagId:t?t.id:'',consent:!!t,consentDate:t?p.consentDate:'',departNurse:stf(),status:'out',createdAt:now,hasPhoto:true,demo:true,log:[]};
     addLog(o,`${o.kind}に出発（デモ）`+(t?`（タグ ${t.id} 貸出）`:''),stf());addLog(o,'服装写真を登録',stf());
@@ -144,11 +157,18 @@ window.demoIn=async()=>{
    const o={id:uid(),name:p.name,pid:p.pid,kana:p.kana,sex:p.sex,age:p.age,ward:p.ward,adm:p.adm,kind:'外泊',departAt:dep,dueAt:dep+26*H,dueAtOriginal:dep+26*H,dest:'自宅（明石市）',alone:false,compName:p.famName,compRel:p.famRel,compTel:p.famTel,...famOf(p),clothes:'',note:'',tagId:'',consent:false,departNurse:stf(),status:'planned',createdAt:now,hasPhoto:false,demo:true,log:[]};
    addLog(o,`外泊の予定を登録（出発予定 ${fmt(dep)}）`,stf());o.patientId=(await upsertPatient(o,null)).id;await saveOuting(o);outings.push(o);}
   const nPlan=await demoPlans(list,{now,stf,pick,rnd,famOf});const nHist=await demoHistory(list,{now,stf});
+  const nIt=await demoItsumo(list,{now,D});
   for(const p of list)await dbPut('patients',p);
   const nOut=outings.filter(o=>o.demo&&isActive(o)).length;
-  lastSig='';showTab('active');tick();toast(`デモデータを入れました（東1病棟の入院患者${list.length}人・外出・外泊中${nOut}人・予定${nPlan+1}件・帰院済みの記録${nHist}件・架空の職員${addN.length}人）`,6000);};
-window.demoOut=async()=>{for(const o of outings.filter(x=>x.demo)){await dbDel('outings',o.id);await dbDel('photos',o.id);dropPhotoURL(o.id);const t=tags.find(x=>x.outingId===o.id);if(t){t.status='available';t.outingId=null;await saveTag(t);}}
-  for(const p of patients.filter(x=>x.demo))await dbDel('patients',p.id);patients=patients.filter(x=>!x.demo);
+  lastSig='';showTab('active');tick();toast(`デモデータを入れました（東1病棟の入院患者${list.length}人・外出・外泊中${nOut}人・予定${nPlan+1}件・帰院済みの記録${nHist}件・いつもの外出${nIt}人・架空の職員${addN.length}人）`,6000);};
+window.demoOut=async()=>{
+  // 3.1.0：アプリ本体は外出の記録に demo の印をつけないので、デモの患者の外出（いつもの外出など、テストの中で作ったもの）もデモとして消す
+  for(const o of outings)if(!o.demo&&o.patientId&&patients.some(p=>p.demo&&p.id===o.patientId))o.demo=true;
+  for(const o of outings.filter(x=>x.demo)){await dbDel('outings',o.id);await dbDel('photos',o.id);dropPhotoURL(o.id);const t=tags.find(x=>x.outingId===o.id);if(t){t.status='available';t.outingId=null;await saveTag(t);}}
+  // 0.2.0：デモの人の撮っておいた写真と、デモの人の専用タグの印も消す
+  for(const p of patients.filter(x=>x.demo)){await dbDel('photos',prepKey(p.id));dropPhotoURL(prepKey(p.id));prepSet.delete(p.id);}
+  for(const t of tags.filter(x=>x.owner&&patients.some(p=>p.demo&&p.id===x.owner))){t.owner=null;await saveTag(t);}
+  for(const p of patients.filter(x=>x.demo))await dbDel('patients',p.id);patients=patients.filter(x=>!x.demo);itSig='';
   // デモで足したタグ（T-06〜T-09。もとから無かった時だけ足している）も消す
   for(const t of tags.filter(x=>x.demo&&x.status==='available'))await dbDel('tags',t.id);tags=tags.filter(x=>!(x.demo&&x.status==='available'));
   outings=outings.filter(x=>!x.demo);planOpen.clear();
